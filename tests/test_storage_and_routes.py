@@ -409,7 +409,7 @@ def test_unparseable_pdf_in_a_batch_does_not_take_down_the_other_files(http_clie
     assert "No table could be found" in bad["parse_error"]
 
     # the failed upload must never be routed into the mapping-confirm chain
-    from app.main import _first_unconfirmed_upload
+    from app.web.routers.uploads import _first_unconfirmed_upload
     assert _first_unconfirmed_upload(job) is None
 
     resp = c.get(f"/jobs/{job_id}")
@@ -609,8 +609,8 @@ def test_two_separate_xero_native_tb_uploads_keep_current_and_comparative_straig
     assert by_filename["tb_2025.xlsx"]["period"] == "current"
     assert by_filename["tb_2024.xlsx"]["period"] == "comparative"
 
-    from app.main import _load_canonical_data
-    data = _load_canonical_data(job)
+    from app.pipeline.canonical_data import load_canonical_data
+    data = load_canonical_data(job)
     tb_current_receivable = data["tb_current"].set_index("account_code").loc["610A", "debit"]
     tb_comparative_receivable = data["tb_comparative"].set_index("account_code").loc["610A", "debit"]
     assert tb_current_receivable == pytest.approx(473823.25), (
@@ -678,7 +678,7 @@ def _vat_return_box_summary_workbook(period_text: str, box1: float, box4: float,
 def test_quarterly_vat_returns_are_summed_into_one_annual_total_per_year(http_client):
     """A client who files quarterly needs several VAT Return uploads
     combined into one annual figure per year before the VAT cross-check
-    against the TB means anything - see main.py's _load_canonical_data
+    against the TB means anything - see main.py's load_canonical_data
     handling of report_type "vat_return"/"vat_return_comparative". Three
     quarters land in the job's current year, one lands in the comparative
     year (by the quarter's own title-row dates, not upload order), and
@@ -712,7 +712,7 @@ def test_quarterly_vat_returns_are_summed_into_one_annual_total_per_year(http_cl
         assert resp.status_code == 303
 
     from app import storage
-    from app.main import _load_canonical_data
+    from app.pipeline.canonical_data import load_canonical_data
     job = storage.get_job(job_id)
 
     vat_uploads = [u for u in job["uploads"].values() if u["report_type"] == "vat_return"]
@@ -724,7 +724,7 @@ def test_quarterly_vat_returns_are_summed_into_one_annual_total_per_year(http_cl
         f"expected 3 quarters bucketed current and 1 comparative by their own title-row dates, got {vat_uploads}"
     )
 
-    data = _load_canonical_data(job)
+    data = load_canonical_data(job)
     current = data["vat_return"].iloc[0]
     assert current["box1"] == pytest.approx(1000.0 + 1100.0 + 1200.0)
     assert current["box4"] == pytest.approx(400.0 + 450.0 + 500.0)
@@ -866,13 +866,13 @@ def _control_accounts_nominal_workbook_variant(rows: list[list]) -> bytes:
 
 def test_vat_setup_wizard_flags_missing_filing_periods(http_client):
     """The VAT period wizard (main.py's /jobs/{id}/vat-setup route and
-    _vat_period_coverage) lets a preparer pick a VAT scheme once and see
+    vat_period_coverage) lets a preparer pick a VAT scheme once and see
     exactly which quarters are still outstanding, matched against each
     upload's own detected period-end date (see the
     "detected_period_end" field set in _ingest_one_upload's Xero-native
     branch) rather than upload order or count."""
     from app import storage
-    from app.main import _vat_period_coverage
+    from app.web.views import vat_period_coverage
     c = http_client
 
     practice_id = _signup(c, admin_email="vatwizard@acme.test")
@@ -885,13 +885,13 @@ def test_vat_setup_wizard_flags_missing_filing_periods(http_client):
 
     # No VAT scheme chosen yet - no coverage checklist at all.
     job = storage.get_job(job_id)
-    assert _vat_period_coverage(job) is None
+    assert vat_period_coverage(job) is None
 
     resp = c.post(f"/jobs/{job_id}/vat-setup", data={"vat_period_type": "quarterly"}, follow_redirects=False)
     assert resp.status_code == 303
     job = storage.get_job(job_id)
     assert job["vat_period_type"] == "quarterly"
-    coverage = _vat_period_coverage(job)
+    coverage = vat_period_coverage(job)
     assert [p["covered"] for p in coverage["current"]] == [False, False, False, False]
     assert coverage["comparative"] is None  # job has no comparative period set up
 
@@ -906,7 +906,7 @@ def test_vat_setup_wizard_flags_missing_filing_periods(http_client):
     assert resp.status_code == 303
 
     job = storage.get_job(job_id)
-    coverage = _vat_period_coverage(job)
+    coverage = vat_period_coverage(job)
     from datetime import date
     by_end = {p["expected_end"]: p["covered"] for p in coverage["current"]}
     assert by_end[date(2025, 6, 30)] is True
@@ -936,14 +936,14 @@ def test_simple_period_checklist_for_tb_and_aged_listings(http_client):
     """The same "is it here yet" visibility the VAT wizard gives quarterly
     returns, but for the report types that are always exactly one file per
     period so there's no scheme to pick - see main.py's
-    SIMPLE_CHECKLIST_TYPES/_simple_period_coverage. Trial Balance checks
+    SIMPLE_CHECKLIST_TYPES/simple_period_coverage. Trial Balance checks
     both current (required) and comparative (optional, only when the job
     has a comparative period); Aged Debtors/Creditors only ever check
     current, since DATA_KEY has no comparative entry for them at all - the
     debtors/creditors control recon only ever needs the current listing
     against the current TB."""
     from app import storage
-    from app.main import _simple_period_coverage
+    from app.web.views import simple_period_coverage
     c = http_client
 
     practice_id = _signup(c, admin_email="simplechecklist@acme.test")
@@ -958,8 +958,8 @@ def test_simple_period_checklist_for_tb_and_aged_listings(http_client):
     # Nothing uploaded yet - everything missing, TB shows a comparative
     # row (job has one), aged listings don't offer one at all.
     job = storage.get_job(job_id)
-    tb_cov = _simple_period_coverage(job, "trial_balance", True)
-    debtors_cov = _simple_period_coverage(job, "aged_debtors", False)
+    tb_cov = simple_period_coverage(job, "trial_balance", True)
+    debtors_cov = simple_period_coverage(job, "aged_debtors", False)
     assert tb_cov == {"current": False, "comparative": False}
     assert debtors_cov == {"current": False, "comparative": None}
 
@@ -980,8 +980,8 @@ def test_simple_period_checklist_for_tb_and_aged_listings(http_client):
     _confirm_all_pending_uploads(c, job_id)
 
     job = storage.get_job(job_id)
-    tb_cov = _simple_period_coverage(job, "trial_balance", True)
-    debtors_cov = _simple_period_coverage(job, "aged_debtors", False)
+    tb_cov = simple_period_coverage(job, "trial_balance", True)
+    debtors_cov = simple_period_coverage(job, "aged_debtors", False)
     assert tb_cov == {"current": True, "comparative": False}
     assert debtors_cov == {"current": True, "comparative": None}
 
@@ -1003,7 +1003,7 @@ def test_generic_sibling_sheet_does_not_overwrite_the_native_vat_return_match(ht
     # section) forces every sheet to share report_type="vat_return", but
     # only one sheet is a genuine box-summary match - the other has no
     # box-number column at all and gets an empty/garbage generic mapping.
-    # _load_canonical_data used to write data["vat_return"] for EVERY
+    # load_canonical_data used to write data["vat_return"] for EVERY
     # confirmed vat_return upload with no regard for which one was the
     # genuine match, so whichever sheet got processed last silently won -
     # usually the junk one. Parametrized over sheet order since the bug
@@ -1029,7 +1029,7 @@ def test_generic_sibling_sheet_does_not_overwrite_the_native_vat_return_match(ht
     assert resp.status_code == 303
 
     from app import storage
-    from app.main import _load_canonical_data
+    from app.pipeline.canonical_data import load_canonical_data
     job = storage.get_job(job_id)
 
     vat_uploads = [u for u in job["uploads"].values() if u["report_type"] == "vat_return"]
@@ -1054,7 +1054,7 @@ def test_generic_sibling_sheet_does_not_overwrite_the_native_vat_return_match(ht
     job = storage.get_job(job_id)
     assert job["uploads"][unrelated["id"]]["confirmed"] is True
 
-    data = _load_canonical_data(job)
+    data = load_canonical_data(job)
     assert data["vat_return"].iloc[0]["box1"] == pytest.approx(492.36), (
         f"data['vat_return'] should hold the genuine box-summary sheet's figures regardless of sheet order "
         f"(box_summary_first={box_summary_first}), got {data['vat_return'].to_dict('records')}"
@@ -1272,7 +1272,7 @@ def test_generate_progress_stream_reports_all_ten_steps_in_order(http_client):
     assert events[-1]["redirect"] == f"/jobs/{job_id}"
     assert "at" in events[-1]
 
-    from app.main import GENERATE_STEPS
+    from app.pipeline.generate import GENERATE_STEPS
     step_events = [e for e in events[:-1] if e["step"] != 5]  # step 5 (AI notes) is off by default -> "skipped" only
     seen_steps = [e["step"] for e in step_events]
     assert seen_steps == sorted(seen_steps)  # strictly non-decreasing: steps arrive in order
@@ -1308,7 +1308,7 @@ def test_generate_progress_is_persisted_and_summarized_with_timings(http_client)
     assert resp.status_code == 303
 
     from app import storage
-    from app.main import GENERATE_STEPS, _summarize_progress
+    from app.pipeline.generate import GENERATE_STEPS, summarize_progress
 
     job = storage.get_job(job_id)
     progress = job.get("progress")
@@ -1317,7 +1317,7 @@ def test_generate_progress_is_persisted_and_summarized_with_timings(http_client)
     for evt in progress:
         assert "at" in evt
 
-    summary = _summarize_progress(progress)
+    summary = summarize_progress(progress)
     assert summary["finished"] is True
     assert summary["error_message"] is None
     assert summary["total_seconds"] is not None and summary["total_seconds"] >= 0
@@ -1344,9 +1344,9 @@ def test_run_step_with_retry_recovers_from_a_transient_failure(monkeypatch):
     touch Postgres): a step whose work raises once and then succeeds must
     end up "done" with the right result, having emitted exactly one
     "retrying" event in between - and never sleep for real in tests."""
-    from app import main
+    from app.pipeline import generate as generate_pipeline
 
-    monkeypatch.setattr(main.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(generate_pipeline.time, "sleep", lambda *_: None)
 
     calls = {"n": 0}
 
@@ -1363,7 +1363,7 @@ def test_run_step_with_retry_recovers_from_a_transient_failure(monkeypatch):
         events.append(evt)
         return evt
 
-    gen = main._run_step_with_retry(event_fn, 10, flaky)
+    gen = generate_pipeline.run_step_with_retry(event_fn, 10, flaky)
     result = None
     try:
         while True:
@@ -1376,7 +1376,7 @@ def test_run_step_with_retry_recovers_from_a_transient_failure(monkeypatch):
     statuses = [e["status"] for e in events]
     assert statuses == ["running", "retrying", "done"]
     assert events[1]["attempt"] == 1
-    assert events[1]["max_attempts"] == main.STEP_RETRY_ATTEMPTS
+    assert events[1]["max_attempts"] == generate_pipeline.STEP_RETRY_ATTEMPTS
     assert "simulated transient DB blip" in events[1]["error"]
 
 
@@ -1384,9 +1384,9 @@ def test_run_step_with_retry_gives_up_after_max_attempts(monkeypatch):
     """A persistent (not transient) failure must still surface as a real
     error once every attempt is exhausted - retry must never silently
     swallow a genuine failure."""
-    from app import main
+    from app.pipeline import generate as generate_pipeline
 
-    monkeypatch.setattr(main.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(generate_pipeline.time, "sleep", lambda *_: None)
 
     calls = {"n": 0}
 
@@ -1401,13 +1401,13 @@ def test_run_step_with_retry_gives_up_after_max_attempts(monkeypatch):
         events.append(evt)
         return evt
 
-    gen = main._run_step_with_retry(event_fn, 1, always_fails)
+    gen = generate_pipeline.run_step_with_retry(event_fn, 1, always_fails)
     with pytest.raises(ConnectionError, match="still down"):
         list(gen)
 
-    assert calls["n"] == main.STEP_RETRY_ATTEMPTS
+    assert calls["n"] == generate_pipeline.STEP_RETRY_ATTEMPTS
     statuses = [e["status"] for e in events]
-    assert statuses == ["running"] + ["retrying"] * (main.STEP_RETRY_ATTEMPTS - 1)
+    assert statuses == ["running"] + ["retrying"] * (generate_pipeline.STEP_RETRY_ATTEMPTS - 1)
 
 
 def test_generate_recovers_from_a_transient_storage_blip(http_client, monkeypatch):
@@ -1434,9 +1434,10 @@ def test_generate_recovers_from_a_transient_storage_blip(http_client, monkeypatc
         )
     assert resp.status_code == 303  # Xero-native TB auto-confirms
 
-    from app import main, storage
+    from app import storage
+    from app.pipeline import generate as generate_pipeline
 
-    monkeypatch.setattr(main.time, "sleep", lambda *_: None)
+    monkeypatch.setattr(generate_pipeline.time, "sleep", lambda *_: None)
     original_load_file = storage.load_file
     calls = {"n": 0}
 
@@ -1459,7 +1460,7 @@ def test_generate_recovers_from_a_transient_storage_blip(http_client, monkeypatc
     assert retry_events[0]["step"] == 1
     assert "simulated transient DB blip" in retry_events[0]["error"]
 
-    summary = main._summarize_progress(job["progress"])
+    summary = generate_pipeline.summarize_progress(job["progress"])
     step1_row = next(r for r in summary["rows"] if r["step"] == 1)
     assert step1_row["status"] == "done"
     assert step1_row["retries"] == 1
@@ -1469,7 +1470,7 @@ def test_summarize_progress_reports_failure(http_client):
     """If a run blew up partway through, the summary must say so plainly
     rather than silently reporting 'finished' - this is what the job detail
     page's failure banner is driven from."""
-    from app.main import _summarize_progress
+    from app.pipeline.generate import summarize_progress
 
     progress = [
         {"step": 1, "total": 10, "label": "Load data", "status": "running", "at": "2026-01-01T00:00:00+00:00"},
@@ -1477,7 +1478,7 @@ def test_summarize_progress_reports_failure(http_client):
         {"step": 2, "total": 10, "label": "Reconcile", "status": "running", "at": "2026-01-01T00:00:01+00:00"},
         {"step": "error", "message": "boom", "at": "2026-01-01T00:00:02+00:00"},
     ]
-    summary = _summarize_progress(progress)
+    summary = summarize_progress(progress)
     assert summary["finished"] is False
     assert summary["error_message"] == "boom"
     assert summary["total_seconds"] is None
@@ -1487,9 +1488,9 @@ def test_summarize_progress_reports_failure(http_client):
 
 
 def test_summarize_progress_empty_is_none(http_client):
-    from app.main import _summarize_progress
-    assert _summarize_progress(None) is None
-    assert _summarize_progress([]) is None
+    from app.pipeline.generate import summarize_progress
+    assert summarize_progress(None) is None
+    assert summarize_progress([]) is None
 
 
 def test_generate_stream_unauthenticated_redirects_to_login(http_client):

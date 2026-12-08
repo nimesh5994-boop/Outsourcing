@@ -228,8 +228,9 @@ def test_an_uploaded_trial_balance_overrides_the_pulled_one(http_client, xero_en
     _connect(c, client_id)
     c.post(f"/jobs/{job_id}/xero/pull")
 
-    from app import main, storage
-    pulled = main._load_canonical_data(storage.get_job(job_id))["tb_current"]
+    from app import storage
+    from app.pipeline.canonical_data import load_canonical_data
+    pulled = load_canonical_data(storage.get_job(job_id))["tb_current"]
     assert pulled.iloc[0]["debit"] == 777.0
 
     resp = c.post(f"/jobs/{job_id}/uploads", data={"section_report_type": "trial_balance"},
@@ -242,7 +243,7 @@ def test_an_uploaded_trial_balance_overrides_the_pulled_one(http_client, xero_en
         upload["period"] = "current"
     storage.save_job(job)
     uploaded, _ = _sample_tb()
-    assert main._load_canonical_data(storage.get_job(job_id))["tb_current"].iloc[0]["debit"] == uploaded.iloc[0]["debit"]
+    assert load_canonical_data(storage.get_job(job_id))["tb_current"].iloc[0]["debit"] == uploaded.iloc[0]["debit"]
 
 
 # ---------- ledger pull (Journals), resumable ----------
@@ -268,7 +269,7 @@ def test_ledger_pull_resumes_across_batches_and_keeps_only_period_journals(http_
     from app.integrations.xero import pull as xero_pull
     job = storage.get_job(job_id)
     assert job["xero_pull"]["journals"]["status"] == "not_started"
-    xc, _ = __import__("app.main", fromlist=["_xero_client"])._xero_client(client_id)
+    xc, _ = xero_pull.connected_client(client_id)
 
     ticks = iter(range(10_000))
     clock = lambda: next(ticks)  # each loop check advances 1s: a 1.5s budget = exactly one page per batch  # noqa: E731
@@ -291,8 +292,8 @@ def test_ledger_pull_resumes_across_batches_and_keeps_only_period_journals(http_
     assert job["xero_pull"]["journals"].get("batch_file_ids") is None
 
     # the pulled ledger now feeds the real pipeline
-    from app import main
-    assert len(main._load_canonical_data(job)["nominal_current"]) == 260
+    from app.pipeline.canonical_data import load_canonical_data
+    assert len(load_canonical_data(job)["nominal_current"]) == 260
 
 
 def test_ledger_refused_by_xero_degrades_to_unavailable_not_an_error(http_client, xero_env, monkeypatch):

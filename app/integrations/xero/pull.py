@@ -2,7 +2,7 @@
 quick pass, and the ledger (Journals) in resumable batches.
 
 The pulled data is stored as job files (so deleting a job removes it) and
-described by job["xero_pull"]. main.py's _load_canonical_data reads it back
+described by job["xero_pull"]. pipeline.canonical_data.load_canonical_data reads it back
 as the base layer - any confirmed file upload for the same report then
 overrides it, so a preparer can always correct or replace a pulled report
 by uploading an export.
@@ -18,6 +18,15 @@ from app.integrations.xero import api as xero_api
 
 JOURNAL_PAGE_SIZE = 100
 DEFAULT_BATCH_SECONDS = 35
+
+
+def connected_client(client_id: str) -> tuple[xero_api.XeroClient, dict]:
+    """An API client for the organisation this client is connected to, plus the stored connection. Rotated
+    credentials are saved back as they change (the refresh token is single-use)."""
+    conn = storage.get_xero_connection(client_id)
+    if not conn or not conn.get("tenant_id"):
+        raise xero_api.XeroError("This client isn't connected to a Xero organisation yet.")
+    return xero_api.XeroClient(conn, lambda c: storage.save_xero_connection(client_id, c)), conn
 
 
 def _save_json(job_id: str, name: str, payload) -> str:
