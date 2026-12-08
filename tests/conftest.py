@@ -1,15 +1,19 @@
-"""Shared fixtures for the test suite - the canonical dataset used by both
-test_pipeline.py (end-to-end pipeline checks) and test_formulas.py
-(formula-linked schedule verification), sourced from sample_data/, which
-mirrors the real Xero export structures for a fictional client."""
-from pathlib import Path
+"""Shared fixtures for the test suite.
 
+canonical_data: the dataset used by the pipeline and workbook tests, sourced from sample_data/, which mirrors the real
+Xero export structures for a fictional client.
+http_client: a TestClient wired to a throwaway database schema, for the storage and web tests (the skip marker for
+runs without a database is in tests/helpers.py).
+"""
+import uuid
+
+import psycopg
 import pytest
+from fastapi.testclient import TestClient
 
 from app.core.account_types import derive_pl_bs_from_tb
 from app.ingest import mapping, parsers, xero_reports
-
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+from tests import SAMPLE_DIR, TEST_DATABASE_URL
 
 
 @pytest.fixture
@@ -43,3 +47,31 @@ def canonical_data():
         "pl_current": pl_current, "bs_current": bs_current,
         "vat_return": vat_return, "bank_statement": bank_statement,
     }
+
+
+@pytest.fixture
+def http_client(monkeypatch):
+    """A TestClient wired to a throwaway schema in the test database, so
+    repeated/parallel test runs never collide and nothing here can ever
+    touch the real app's data."""
+    schema = f"test_{uuid.uuid4().hex[:12]}"
+    admin_conn = psycopg.connect(TEST_DATABASE_URL, autocommit=True)
+    admin_conn.execute(f'CREATE SCHEMA "{schema}"')
+    admin_conn.close()
+
+    separator = "&" if "?" in TEST_DATABASE_URL else "?"
+    scoped_dsn = f"{TEST_DATABASE_URL}{separator}options=-csearch_path%3D{schema}"
+    monkeypatch.setenv("DATABASE_URL", scoped_dsn)
+    monkeypatch.setenv("SECRET_KEY", "test-secret-key-not-for-production")
+
+    from app import storage
+    storage.db._conn = None  # force reconnect against the schema-scoped DSN
+
+    from app.main import app
+    with TestClient(app) as c:
+        yield c
+
+    storage.db._conn = None
+    admin_conn = psycopg.connect(TEST_DATABASE_URL, autocommit=True)
+    admin_conn.execute(f'DROP SCHEMA "{schema}" CASCADE')
+    admin_conn.close()

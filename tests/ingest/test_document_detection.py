@@ -10,8 +10,7 @@ import pytest
 
 from app.ingest import document_detection as dd
 from app.ingest import parsers
-
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+from tests import SAMPLE_DIR
 
 
 def test_try_xero_native_matches_real_xero_export():

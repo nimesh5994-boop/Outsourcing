@@ -45,8 +45,7 @@ from app.workbook.sheets.nominal_matrix import build_matrix_sheet_formulas
 from app.workbook.sheets.statements import build_bs_statement_sheet_formulas, build_pl_statement_sheet_formulas
 from app.workbook.sheets.tax import build_corporation_tax_sheet_formulas
 from app.workbook.sheets.trial_balance import build_tb_lead_schedule_formulas
-
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+from tests import SAMPLE_DIR
 
 
 def _evaluate(path) -> dict:

@@ -16,10 +16,12 @@ import pytest
 
 from app.ingest import parsers, xero_reports
 from app.integrations.xero import api as xero_api
-from tests.test_storage_and_routes import _signup, http_client, pytestmark  # noqa: F401  (fixture + DB skip marker)
-from tests.test_xero_api import MS_2025_06_15, _journal, _line, _tb_report
+from tests import SAMPLE_DIR
+from tests.helpers import requires_database
+from tests.integrations.xero_samples import MS_2025_06_15, make_journal, make_journal_line, make_tb_report
+from tests.web.helpers import signup
 
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+pytestmark = requires_database
 TOKEN_SCOPES = "offline_access accounting.settings accounting.reports.trialbalance.read"
 
 
@@ -31,7 +33,7 @@ def _sample_tb():
 def _report_and_accounts(df: pd.DataFrame, id_prefix: str):
     accounts = {f"{id_prefix}{i}": {"code": r.account_code, "name": r.account_name, "type": r.account_type} for i, r in enumerate(df.itertuples())}
     rows = [(f"{r.account_name} ({r.account_code})", f"{id_prefix}{i}", r.debit, r.credit) for i, r in enumerate(df.itertuples())]
-    return _tb_report({"All": rows}), accounts
+    return make_tb_report({"All": rows}), accounts
 
 
 _TYPE_TOKEN = {v: k for k, v in xero_api.ACCOUNT_TYPE_LABELS.items() if k in ("BANK", "CURRENT", "CURRLIAB", "DIRECTCOSTS", "EQUITY", "FIXED", "LIABILITY", "OVERHEADS", "SALES", "REVENUE")}
@@ -85,7 +87,7 @@ def xero_env(monkeypatch):
 
 
 def _new_client_and_job(c, email):
-    practice_id = _signup(c, admin_email=email)
+    practice_id = signup(c, admin_email=email)
     resp = c.post(f"/practices/{practice_id}/clients", data={"name": "Brightwell"}, follow_redirects=False)
     client_id = resp.headers["location"].rsplit("/", 1)[-1]
     resp = c.post(f"/clients/{client_id}/jobs", data={
@@ -204,7 +206,7 @@ def test_disconnect_removes_stored_credentials(http_client, xero_env, monkeypatc
 
 def test_part_year_job_surfaces_a_financial_year_warning(http_client, xero_env, monkeypatch):
     monkeypatch.setattr(xero_api, "default_http", FakeXero())
-    practice_id = _signup(http_client, admin_email="xero-fy@acme.test")
+    practice_id = signup(http_client, admin_email="xero-fy@acme.test")
     client_id = http_client.post(f"/practices/{practice_id}/clients", data={"name": "Part Year"}, follow_redirects=False).headers["location"].rsplit("/", 1)[-1]
     job_id = http_client.post(f"/clients/{client_id}/jobs", data={
         "current_period_start": "2025-07-01", "current_period_end": "2025-12-31",
@@ -252,7 +254,7 @@ def _many_journals():
     out = []
     for n in range(1, 251):
         ms = 1700000000000 if n <= 120 else MS_2025_06_15  # first 120 are before the 2025 period
-        out.append({**_journal(ms, "MANJOURNAL", [_line("200", "Sales", -float(n)), _line("610", "Debtors", float(n))]), "JournalNumber": n})
+        out.append({**make_journal(ms, "MANJOURNAL", [make_journal_line("200", "Sales", -float(n)), make_journal_line("610", "Debtors", float(n))]), "JournalNumber": n})
     return out
 
 

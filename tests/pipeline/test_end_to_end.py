@@ -14,8 +14,7 @@ from app.review import anomaly_detection, compliance_checks
 from app.tax import corporation_tax
 from app.workbook.assembly import build_workbook
 from app.workbook.sheets.review import COMPLIANCE_CHECKLIST_ITEMS
-
-SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
+from tests import SAMPLE_DIR
 
 
 def test_trial_balance_self_balances(canonical_data):
