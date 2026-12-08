@@ -28,8 +28,8 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.reconciliation.fixed_assets import _MIGRATION_KEYWORDS
 from app.core.results import ReconResult
+from app.reconciliation.fixed_assets import MIGRATION_KEYWORDS
 
 MATERIALITY_AMOUNT = 500.0
 
@@ -332,7 +332,7 @@ def suggest_control_account_miscoding(
     # (advisory only, since a genuine duplicate can still coexist with a
     # migration entry), there's no real miscoding signal to preserve here.
     is_migration_account = activity["account_name"].astype(str).str.lower().apply(
-        lambda n: any(k in n for k in _MIGRATION_KEYWORDS)
+        lambda n: any(k in n for k in MIGRATION_KEYWORDS)
     )
     candidates = activity[
         activity["_contact_key"].isin(contact_home)

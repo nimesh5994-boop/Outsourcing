@@ -2,6 +2,7 @@
 import functools
 import os
 import uuid
+
 import psycopg
 from psycopg.types.json import Jsonb
 

@@ -1,11 +1,12 @@
 """Platform-owner endpoints guarded by the admin secret: invites and manually creating a user."""
 import os
-from fastapi import Form, HTTPException, Request
+
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from app.web import auth
-from app.integrations import mailer
+
 from app import storage
-from fastapi import APIRouter
+from app.integrations import mailer
+from app.web import auth
 from app.web.templating import templates
 
 router = APIRouter()

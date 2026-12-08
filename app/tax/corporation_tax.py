@@ -21,8 +21,8 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.tax.tax_rates import CT_RATES, CTRates
 from app.core.account_types import PL_ACCOUNT_TYPES
+from app.tax.tax_rates import CT_RATES, CTRates
 
 MATERIALITY_AMOUNT = 500.0
 

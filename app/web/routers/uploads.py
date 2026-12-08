@@ -1,9 +1,9 @@
 """Uploading source files to a job, recognising them, and confirming how their columns map."""
 from pathlib import Path
-from fastapi import Depends, File, Form, Request, UploadFile
+
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import RedirectResponse
-from app.web import auth
-from app.ingest import brightpay_reports, document_detection, mapping, parsers, pdf_extraction, xero_reports
+
 from app import storage
 from app.core.schemas import (
     PERIODS,
@@ -14,10 +14,10 @@ from app.core.schemas import (
     REQUIRED_FIELDS,
     VAT_RECON_TYPES,
 )
-from fastapi import APIRouter
-from app.web.templating import templates
-
+from app.ingest import brightpay_reports, document_detection, mapping, parsers, pdf_extraction, xero_reports
+from app.web import auth
 from app.web.access import authorize_job
+from app.web.templating import templates
 
 router = APIRouter()
 

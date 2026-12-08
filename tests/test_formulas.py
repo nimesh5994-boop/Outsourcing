@@ -17,19 +17,17 @@ from openpyxl import Workbook, load_workbook
 pytest.importorskip("formulas")
 import formulas  # noqa: E402
 
-from app.reconciliation import control_accounts as ca  # noqa: E402
-from app.tax import corporation_tax as ct_mod  # noqa: E402
-from app.review.compliance_checks import _find_stock_accounts  # noqa: E402
 from app.core import financial_statements as fs  # noqa: E402
+from app.ingest import xero_reports as xr  # noqa: E402
+from app.ingest.parsers import FileDataSource  # noqa: E402
+from app.reconciliation import control_accounts as ca  # noqa: E402
 from app.reconciliation import fixed_assets as fa  # noqa: E402
 from app.reconciliation import nominal_matrix as nm  # noqa: E402
 from app.reconciliation import recon  # noqa: E402
-from app.ingest import xero_reports as xr  # noqa: E402
+from app.reconciliation.interco import find_interco_rows  # noqa: E402
+from app.review.compliance_checks import find_stock_accounts  # noqa: E402
+from app.tax import corporation_tax as ct_mod  # noqa: E402
 from app.workbook.data_sheets import write_data_sheets  # noqa: E402
-from app.workbook.sheets.fixed_assets import (
-    build_asset_register_sheet_formulas,
-    build_fixed_asset_category_sheet_formulas,
-)
 from app.workbook.sheets.balance_sheet_notes import (
     build_bank_lead_schedule_formulas,
     build_dla_activity_sheet_formulas,
@@ -38,13 +36,15 @@ from app.workbook.sheets.balance_sheet_notes import (
     build_prepayments_accruals_sheet_formulas,
     build_stock_sheet_formulas,
 )
-from app.workbook.sheets.statements import build_bs_statement_sheet_formulas, build_pl_statement_sheet_formulas
 from app.workbook.sheets.control_accounts import build_control_account_sheet_formulas
-from app.workbook.sheets.tax import build_corporation_tax_sheet_formulas
+from app.workbook.sheets.fixed_assets import (
+    build_asset_register_sheet_formulas,
+    build_fixed_asset_category_sheet_formulas,
+)
 from app.workbook.sheets.nominal_matrix import build_matrix_sheet_formulas
+from app.workbook.sheets.statements import build_bs_statement_sheet_formulas, build_pl_statement_sheet_formulas
+from app.workbook.sheets.tax import build_corporation_tax_sheet_formulas
 from app.workbook.sheets.trial_balance import build_tb_lead_schedule_formulas
-from app.reconciliation.interco import find_interco_rows  # noqa: E402
-from app.ingest.parsers import FileDataSource  # noqa: E402
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 
@@ -663,7 +663,7 @@ def test_stock_sheet_matches_python_ground_truth_and_ties_to_the_tb(tmp_path):
     wb = Workbook()
     refs = write_data_sheets(wb, {"tb_current": tb_current, "tb_comparative": tb_comparative})
     sheet_name = "1 Stock"
-    accounts = _find_stock_accounts(tb_current)
+    accounts = find_stock_accounts(tb_current)
     build_stock_sheet_formulas(wb, "Test Client", "Year ended 31 December 2025", "1", accounts, refs)
     wb.remove(wb["Sheet"])
 

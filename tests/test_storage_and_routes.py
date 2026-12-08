@@ -3021,8 +3021,8 @@ def test_admin_create_user_provisions_a_working_login_with_no_email_involved(htt
     """Covers the ops escape hatch for a person with no real mailbox: the
     account is created active (no pending setup token) and logs in with
     the exact password given, with no email ever sent."""
-    from app.integrations import mailer
     from app import storage
+    from app.integrations import mailer
     monkeypatch.setenv("ADMIN_SECRET", "s3cret")
     sent = []
     monkeypatch.setattr(mailer, "send_new_user_email", lambda *a: sent.append(a) or True)

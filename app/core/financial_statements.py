@@ -18,13 +18,13 @@ import pandas as pd
 
 MATERIALITY_AMOUNT = 500.0
 
-_PL_TURNOVER = {"sales", "revenue", "income", "other income", "turnover"}
-_PL_DIRECT_COSTS = {"direct costs", "direct cost", "cost of sales"}
-_BS_FIXED_ASSETS = {"fixed asset"}
-_BS_CURRENT_ASSETS = {"current asset", "bank"}
-_BS_CURRENT_LIABILITIES = {"current liability"}
-_BS_LONG_TERM_LIABILITIES = {"liability"}
-_BS_EQUITY = {"equity"}
+PL_TURNOVER = {"sales", "revenue", "income", "other income", "turnover"}
+PL_DIRECT_COSTS = {"direct costs", "direct cost", "cost of sales"}
+BS_FIXED_ASSETS = {"fixed asset"}
+BS_CURRENT_ASSETS = {"current asset", "bank"}
+BS_CURRENT_LIABILITIES = {"current liability"}
+BS_LONG_TERM_LIABILITIES = {"liability"}
+BS_EQUITY = {"equity"}
 
 
 @dataclass
@@ -47,10 +47,10 @@ def build_pl_statement(pl: pd.DataFrame) -> StatementResult:
         return StatementResult("n/a", "No P&L data available.")
 
     cat = pl["category"].str.lower()
-    turnover = float(pl.loc[cat.isin(_PL_TURNOVER), "amount"].sum())
-    direct_costs = float(pl.loc[cat.isin(_PL_DIRECT_COSTS), "amount"].sum())
+    turnover = float(pl.loc[cat.isin(PL_TURNOVER), "amount"].sum())
+    direct_costs = float(pl.loc[cat.isin(PL_DIRECT_COSTS), "amount"].sum())
     gross_profit = turnover + direct_costs
-    overheads = float(pl.loc[~cat.isin(_PL_TURNOVER | _PL_DIRECT_COSTS), "amount"].sum())
+    overheads = float(pl.loc[~cat.isin(PL_TURNOVER | PL_DIRECT_COSTS), "amount"].sum())
     net_profit = gross_profit + overheads
 
     rows = [
@@ -68,17 +68,17 @@ def build_bs_statement(bs: pd.DataFrame, net_profit: float, materiality: float =
         return StatementResult("n/a", "No Balance Sheet data available.")
 
     cat = bs["category"].str.lower()
-    fixed_assets = float(bs.loc[cat.isin(_BS_FIXED_ASSETS), "amount"].sum())
-    current_assets = float(bs.loc[cat.isin(_BS_CURRENT_ASSETS), "amount"].sum())
+    fixed_assets = float(bs.loc[cat.isin(BS_FIXED_ASSETS), "amount"].sum())
+    current_assets = float(bs.loc[cat.isin(BS_CURRENT_ASSETS), "amount"].sum())
     total_assets = fixed_assets + current_assets
 
-    current_liabilities = float(bs.loc[cat.isin(_BS_CURRENT_LIABILITIES), "amount"].sum())
-    long_term_liabilities = float(bs.loc[cat.isin(_BS_LONG_TERM_LIABILITIES), "amount"].sum())
+    current_liabilities = float(bs.loc[cat.isin(BS_CURRENT_LIABILITIES), "amount"].sum())
+    long_term_liabilities = float(bs.loc[cat.isin(BS_LONG_TERM_LIABILITIES), "amount"].sum())
     total_liabilities = current_liabilities + long_term_liabilities
 
     net_assets = total_assets + total_liabilities  # liabilities stored negative, so this subtracts
 
-    equity_b_fwd = float(bs.loc[cat.isin(_BS_EQUITY), "amount"].sum())  # negative (credit-natured)
+    equity_b_fwd = float(bs.loc[cat.isin(BS_EQUITY), "amount"].sum())  # negative (credit-natured)
     equity_current_year = -net_profit  # a profit increases equity, which is negative in this convention
     total_equity = equity_b_fwd + equity_current_year
 
@@ -99,7 +99,7 @@ def build_bs_statement(bs: pd.DataFrame, net_profit: float, materiality: float =
     # almost always the concrete cause of a gap, not just "some account
     # somewhere". Named explicitly rather than left for the preparer to
     # find by scanning the Category column of every row on the sheet.
-    known_categories = _BS_FIXED_ASSETS | _BS_CURRENT_ASSETS | _BS_CURRENT_LIABILITIES | _BS_LONG_TERM_LIABILITIES | _BS_EQUITY
+    known_categories = BS_FIXED_ASSETS | BS_CURRENT_ASSETS | BS_CURRENT_LIABILITIES | BS_LONG_TERM_LIABILITIES | BS_EQUITY
     unrecognized = bs.loc[~cat.isin(known_categories) & (bs["amount"].round(2) != 0)]
     unrecognized_detail = pd.DataFrame()
     if not unrecognized.empty:

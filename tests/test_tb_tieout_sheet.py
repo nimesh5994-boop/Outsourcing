@@ -7,9 +7,8 @@ rendered at all (only the generic build_recon_sheet ever read
 result.matched_detail) - the exception list was being silently computed
 and then dropped.
 """
-from openpyxl import Workbook
-
 import pandas as pd
+from openpyxl import Workbook
 
 from app.reconciliation import tb_tieout
 from app.workbook.data_sheets import write_data_sheets

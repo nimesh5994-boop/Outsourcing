@@ -13,7 +13,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from app.ingest.parsers import DataSource, _to_numeric
+from app.ingest.parsers import DataSource, to_numeric
 
 TOTAL_PREFIX = "Total "
 
@@ -132,14 +132,14 @@ def parse_trial_balance(source: DataSource) -> tuple[pd.DataFrame, pd.DataFrame]
         "account_code": account_code,
         "account_name": account_name,
         "account_type": body["Account Type"].astype(str).str.strip(),
-        "debit": _to_numeric(body["Debit - Year to date"]),
-        "credit": _to_numeric(body["Credit - Year to date"]),
+        "debit": to_numeric(body["Debit - Year to date"]),
+        "credit": to_numeric(body["Credit - Year to date"]),
     })
     out["balance"] = out["debit"] - out["credit"]
     tb_current = out.reset_index(drop=True)
 
     if comparative_col is not None:
-        comp_balance = _to_numeric(body[comparative_col])
+        comp_balance = to_numeric(body[comparative_col])
         comparative = pd.DataFrame({
             "account_code": out["account_code"],
             "account_name": out["account_name"],
@@ -223,9 +223,9 @@ def parse_account_transactions(source: DataSource) -> pd.DataFrame:
         "description": detail.get("Description", "").fillna(""),
         "contact": detail.get("Contact", "").fillna(""),
         "source_type": detail.get("Source", "").fillna(""),
-        "debit": _to_numeric(detail.get("Debit", 0)),
-        "credit": _to_numeric(detail.get("Credit", 0)),
-        "vat_amount": _to_numeric(detail.get("VAT", 0)),
+        "debit": to_numeric(detail.get("Debit", 0)),
+        "credit": to_numeric(detail.get("Credit", 0)),
+        "vat_amount": to_numeric(detail.get("VAT", 0)),
         "contra_code": [c[0] for c in contra],
         "contra_name": [c[1] for c in contra],
         "contra_needs_review": [c[2] for c in contra],
@@ -325,7 +325,7 @@ def parse_aged_report(source: DataSource, party_field: str) -> pd.DataFrame:
     detail = body[is_detail].copy()
     detail[party_field] = party[is_detail]
     for canonical, source_col in _BUCKET_COLUMNS:
-        detail[canonical] = _to_numeric(detail[source_col]) if source_col in detail.columns else 0.0
+        detail[canonical] = to_numeric(detail[source_col]) if source_col in detail.columns else 0.0
 
     out = detail.groupby(party_field, as_index=False)[[c for c, _ in _BUCKET_COLUMNS]].sum()
     return out.reset_index(drop=True)
@@ -367,7 +367,7 @@ def parse_vat_return_box_summary(source: DataSource) -> pd.DataFrame:
         boxes.setdefault(f"box{i}", 0.0)
     out = pd.DataFrame([boxes])
     for col in out.columns:
-        out[col] = _to_numeric(out[col])
+        out[col] = to_numeric(out[col])
     return out
 
 
@@ -505,7 +505,7 @@ def parse_vat_box_transactions(source: DataSource) -> dict[int, pd.DataFrame]:
     out = {}
     for box, box_rows in rows_by_box.items():
         df = pd.DataFrame(box_rows, columns=list(_VAT_BOX_DETAIL_COLUMNS))
-        df["net_amount"] = _to_numeric(df["net_amount"])
-        df["vat_amount"] = _to_numeric(df["vat_amount"])
+        df["net_amount"] = to_numeric(df["net_amount"])
+        df["vat_amount"] = to_numeric(df["vat_amount"])
         out[box] = df.reset_index(drop=True)
     return out

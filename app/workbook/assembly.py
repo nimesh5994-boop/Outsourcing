@@ -8,22 +8,23 @@ workbook or into a practice's own template. The individual sheet builders live i
 """
 import io
 from pathlib import Path
+
 import openpyxl
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.worksheet.worksheet import Worksheet
-from app.reconciliation.accruals_prepayments import _find_accounts as _find_prepayment_accrual_accounts
-from app.review.compliance_checks import _DLA_PATTERN, _find_accounts, _find_stock_accounts
+
+from app.core.financial_statements import build_bs_statement, build_pl_statement
+from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
+from app.reconciliation.accruals_prepayments import find_prepayment_accrual_accounts
 from app.reconciliation.control_accounts import ControlAccountResult
+from app.reconciliation.fixed_assets import AssetRegisterResult, FixedAssetResult, group_fixed_asset_codes
+from app.reconciliation.interco import find_interco_rows
+from app.reconciliation.nominal_matrix import MatrixResult
+from app.reconciliation.tb_tieout import NAME as TB_TIEOUT_NAME
+from app.review.compliance_checks import DLA_PATTERN, find_accounts_matching, find_stock_accounts
 from app.tax.corporation_tax import CTComputation
 from app.workbook.data_sheets import write_data_sheets
-from app.reconciliation.interco import find_interco_rows
-from app.core.financial_statements import build_bs_statement, build_pl_statement
-from app.reconciliation.fixed_assets import AssetRegisterResult, FixedAssetResult, group_fixed_asset_codes
-from app.reconciliation.nominal_matrix import MatrixResult
-from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
-from app.reconciliation.tb_tieout import NAME as TB_TIEOUT_NAME
-
 from app.workbook.layout import title_end_row
 from app.workbook.sheets.balance_sheet_notes import (
     build_bank_lead_schedule_formulas,
@@ -54,6 +55,7 @@ from app.workbook.sheets.trial_balance import (
     build_tb_lead_schedule_formulas,
     build_tb_tieout_sheet_formulas,
 )
+
 
 class _RefCounter:
     def __init__(self, start: int = 1):
@@ -194,7 +196,7 @@ def _generate_schedules(
             mx_refs[r.account_code] = ref.next()
             entries.append({"ref": mx_refs[r.account_code], "title": f"{r.account_name} nominal analysis", "status": r.status, "message": r.message})
 
-    dla_accounts = _find_accounts(data.get("tb_current"), _DLA_PATTERN) if data.get("tb_current") is not None else pd.DataFrame()
+    dla_accounts = find_accounts_matching(data.get("tb_current"), DLA_PATTERN) if data.get("tb_current") is not None else pd.DataFrame()
     dla_on = enabled("dla_activity") and not dla_accounts.empty
     dla_refs = {}
     if dla_on:
@@ -211,7 +213,7 @@ def _generate_schedules(
     if ncl_on:
         entries.append({"ref": ncl_ref, "title": "Creditors: amounts falling due after more than one year", "status": "n/a", "message": f"{len(ncl_accounts)} non-current liability account(s)"})
 
-    stock_accounts = _find_stock_accounts(data.get("tb_current"))
+    stock_accounts = find_stock_accounts(data.get("tb_current"))
     stock_on = enabled("stock") and not stock_accounts.empty
     stock_ref = ref.next() if stock_on else None
     if stock_on:
@@ -318,7 +320,7 @@ def _generate_schedules(
         prepayments_accruals_on = (
             res.name == "Accruals & Prepayments schedule"
             and refs.tb_current is not None and data.get("tb_current") is not None
-            and _find_prepayment_accrual_accounts(data["tb_current"])
+            and find_prepayment_accrual_accounts(data["tb_current"])
         )
 
         if res.name == TB_TIEOUT_NAME and refs.tb_current is not None and data.get("tb_current") is not None:

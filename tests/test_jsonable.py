@@ -5,8 +5,8 @@ plain JSON types, not pandas/numpy scalars). No database needed;
 importing app.main doesn't connect to one."""
 import pandas as pd
 
-from app.pipeline.serialization import df_columns, df_to_records, jsonable, recon_result_to_dict
 from app.core.results import ReconResult
+from app.pipeline.serialization import df_columns, df_to_records, jsonable, recon_result_to_dict
 
 
 def test_jsonable_converts_a_real_timestamp():

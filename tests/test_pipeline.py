@@ -7,13 +7,13 @@ import openpyxl
 import pandas as pd
 import pytest
 
-from app.review import anomaly_detection, compliance_checks
-from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
-from app.tax import corporation_tax
-from app.ingest import document_detection, mapping, parsers, xero_reports
-from app.workbook.sheets.review import COMPLIANCE_CHECKLIST_ITEMS
 from app.core import financial_statements
+from app.ingest import document_detection, mapping, parsers, xero_reports
+from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
+from app.review import anomaly_detection, compliance_checks
+from app.tax import corporation_tax
 from app.workbook.assembly import build_workbook
+from app.workbook.sheets.review import COMPLIANCE_CHECKLIST_ITEMS
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 

@@ -109,7 +109,7 @@ def test_cash_basis_uses_payment_date_with_fallback_to_transaction_date():
     filed = _filed([
         {"date": pd.Timestamp("2025-02-10"), "reference": "", "contact": "Acme Ltd", "net_amount": 1000.0, "vat_amount": 200.0},
     ])
-    from app.reconciliation.vat_reconciliation import match_box, _prepare_pool
+    from app.reconciliation.vat_reconciliation import _prepare_pool, match_box
 
     accrual_settings = VatReconSettings(accounting_basis="accrual")
     matched, _, _ = match_box(_prepare_pool(gl, accrual_settings), filed, accrual_settings)

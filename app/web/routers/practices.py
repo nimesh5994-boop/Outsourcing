@@ -1,12 +1,11 @@
 """Practices (the top-level tenant): landing page, sign-up, the practice page, its client list, and creating or deleting them."""
-from fastapi import Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import RedirectResponse
-from app.web import auth
-from app import storage
-from fastapi import APIRouter
-from app.web.templating import templates
 
+from app import storage
+from app.web import auth
 from app.web.access import authorize_practice
+from app.web.templating import templates
 
 router = APIRouter()
 

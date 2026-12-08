@@ -77,6 +77,7 @@ def _journals_first_row(wb) -> int:
 
 def test_etb_headers_match_a_real_extended_trial_balance():
     import openpyxl
+
     from app.workbook.sheets.trial_balance import ETB_HEADERS
     assert ETB_HEADERS == [
         "Account Code", "Account Name", "Account Type",

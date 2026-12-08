@@ -2,19 +2,18 @@
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, PatternFill
-from app.workbook.data_sheets import DataRefs
+
 from app.core.financial_statements import (
-    _BS_CURRENT_ASSETS,
-    _BS_CURRENT_LIABILITIES,
-    _BS_EQUITY,
-    _BS_FIXED_ASSETS,
-    _BS_LONG_TERM_LIABILITIES,
-    _PL_DIRECT_COSTS,
-    _PL_TURNOVER,
+    BS_CURRENT_ASSETS,
+    BS_CURRENT_LIABILITIES,
+    BS_EQUITY,
+    BS_FIXED_ASSETS,
+    BS_LONG_TERM_LIABILITIES,
+    PL_DIRECT_COSTS,
+    PL_TURNOVER,
     StatementResult,
 )
-from app.workbook.xlformulas import cell_ref, quote, sum_of_values
-
+from app.workbook.data_sheets import DataRefs
 from app.workbook.layout import write_dataframe, write_title
 from app.workbook.styles import (
     AMBER,
@@ -26,6 +25,8 @@ from app.workbook.styles import (
     status_font,
     style_header_row,
 )
+from app.workbook.xlformulas import cell_ref, quote, sum_of_values
+
 
 def build_statement_sheet(wb: Workbook, client_name: str, period_label: str, ref: str, sheet_name: str, title: str, df: pd.DataFrame, statement: StatementResult | None = None, header_cells: dict | None = None):
     ws = wb.create_sheet(sheet_name[:31])
@@ -96,12 +97,12 @@ def build_pl_statement_sheet_formulas(wb: Workbook, client_name: str, period_lab
     r = table_row + 1
     turnover_row = r
     ws.cell(row=r, column=1, value="Turnover").border = BORDER
-    ws.cell(row=r, column=2, value=sum_of_values(amount_range, category_range, [quote(v) for v in sorted(_PL_TURNOVER)])).number_format = CURRENCY_FMT
+    ws.cell(row=r, column=2, value=sum_of_values(amount_range, category_range, [quote(v) for v in sorted(PL_TURNOVER)])).number_format = CURRENCY_FMT
     r += 1
 
     direct_row = r
     ws.cell(row=r, column=1, value="Direct costs").border = BORDER
-    ws.cell(row=r, column=2, value=sum_of_values(amount_range, category_range, [quote(v) for v in sorted(_PL_DIRECT_COSTS)])).number_format = CURRENCY_FMT
+    ws.cell(row=r, column=2, value=sum_of_values(amount_range, category_range, [quote(v) for v in sorted(PL_DIRECT_COSTS)])).number_format = CURRENCY_FMT
     r += 1
 
     gross_row = r
@@ -187,13 +188,13 @@ def build_bs_statement_sheet_formulas(
     r = table_row + 1
     fixed_row = r
     ws.cell(row=r, column=1, value="Fixed assets").border = BORDER
-    ws.cell(row=r, column=6, value=raw_sum(_BS_FIXED_ASSETS))
+    ws.cell(row=r, column=6, value=raw_sum(BS_FIXED_ASSETS))
     ws.cell(row=r, column=2, value=f"=F{r}").number_format = CURRENCY_FMT
     r += 1
 
     current_assets_row = r
     ws.cell(row=r, column=1, value="Current assets").border = BORDER
-    ws.cell(row=r, column=6, value=raw_sum(_BS_CURRENT_ASSETS))
+    ws.cell(row=r, column=6, value=raw_sum(BS_CURRENT_ASSETS))
     ws.cell(row=r, column=2, value=f"=F{r}").number_format = CURRENCY_FMT
     r += 1
 
@@ -206,13 +207,13 @@ def build_bs_statement_sheet_formulas(
 
     current_liab_row = r
     ws.cell(row=r, column=1, value="Current liabilities").border = BORDER
-    ws.cell(row=r, column=6, value=raw_sum(_BS_CURRENT_LIABILITIES))
+    ws.cell(row=r, column=6, value=raw_sum(BS_CURRENT_LIABILITIES))
     ws.cell(row=r, column=2, value=f"=-F{r}").number_format = CURRENCY_FMT
     r += 1
 
     long_term_row = r
     ws.cell(row=r, column=1, value="Long-term liabilities").border = BORDER
-    ws.cell(row=r, column=6, value=raw_sum(_BS_LONG_TERM_LIABILITIES))
+    ws.cell(row=r, column=6, value=raw_sum(BS_LONG_TERM_LIABILITIES))
     ws.cell(row=r, column=2, value=f"=-F{r}").number_format = CURRENCY_FMT
     r += 1
 
@@ -232,7 +233,7 @@ def build_bs_statement_sheet_formulas(
 
     equity_bfwd_row = r
     ws.cell(row=r, column=1, value="Equity brought forward").border = BORDER
-    ws.cell(row=r, column=6, value=raw_sum(_BS_EQUITY))
+    ws.cell(row=r, column=6, value=raw_sum(BS_EQUITY))
     ws.cell(row=r, column=2, value=f"=-F{r}").number_format = CURRENCY_FMT
     r += 1
 

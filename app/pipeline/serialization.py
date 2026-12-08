@@ -1,6 +1,7 @@
 """Turning check results and DataFrames into plain JSON-safe dicts, for storing on a job (Postgres JSONB) and re-rendering on the job page."""
 import pandas as pd
 
+
 def jsonable(value):
     """A DataFrame cell can hold a pandas Timestamp, a numpy scalar, NaN/NaT,
     or a plain Python value - job["..."] is stored as Postgres JSONB (see

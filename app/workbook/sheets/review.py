@@ -6,6 +6,7 @@ from openpyxl.utils import get_column_letter
 from app.workbook.layout import write_title
 from app.workbook.styles import BORDER, SUBTITLE_FONT, style_header_row
 
+
 def build_points_forward_sheet(wb: Workbook, client_name: str, period_label: str, ref: str, header_cells: dict | None = None):
     ws = wb.create_sheet(f"{ref} Points Forward"[:31])
     row = write_title(ws, client_name, period_label, "POINTS FORWARD / OPEN QUERIES", ref, header_cells=header_cells)

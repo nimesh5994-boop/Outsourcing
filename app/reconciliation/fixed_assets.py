@@ -171,7 +171,7 @@ def group_fixed_asset_codes(tb_current: pd.DataFrame) -> dict[str, dict[str, lis
 # Purely advisory labelling: never changes whether a row is counted,
 # flagged, or included - only which of the two explanations it's shown
 # with, so a preparer isn't misled about WHY something needs reviewing.
-_MIGRATION_KEYWORDS = (
+MIGRATION_KEYWORDS = (
     "opening balance", "opening bal", "b/fwd", "bfwd", "brought forward",
     "data migration", "migration", "migrated", "conversion balance", "trial balance conversion",
 )
@@ -183,7 +183,7 @@ _POSSIBLE_MIGRATION = "Possible opening-balance migration - review before treati
 
 def _addition_type(row: pd.Series, period_start) -> str:
     text = f"{row.get('description', '')} {row.get('reference', '')}".lower()
-    if any(k in text for k in _MIGRATION_KEYWORDS):
+    if any(k in text for k in MIGRATION_KEYWORDS):
         return _POSSIBLE_MIGRATION
     if period_start is not None and str(row.get("source_type", "")).lower() in _MIGRATION_JOURNAL_SOURCE_TYPES:
         posting_date = row.get("date")

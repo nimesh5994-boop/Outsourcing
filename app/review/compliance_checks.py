@@ -17,16 +17,16 @@ import re
 
 import pandas as pd
 
-from app.reconciliation import control_accounts
 from app.core.results import ReconResult
+from app.reconciliation import control_accounts
 
 DLA_MONTHLY_WITHDRAWAL_THRESHOLD = 10_000.0
 
-_DLA_PATTERN = re.compile(r"director.*?(?:current|loan)\s*account|\bdla\b", re.IGNORECASE)
+DLA_PATTERN = re.compile(r"director.*?(?:current|loan)\s*account|\bdla\b", re.IGNORECASE)
 _DIVIDEND_PATTERN = re.compile(r"\bdividend", re.IGNORECASE)
 _RETAINED_EARNINGS_PATTERN = re.compile(r"retained earnings|profit and loss reserve|p\s*&?\s*l\s*reserve", re.IGNORECASE)
 _PETTY_CASH_PATTERN = re.compile(r"petty cash|cash in hand", re.IGNORECASE)
-_LOAN_PATTERNS = {
+LOAN_PATTERNS = {
     "Bounce Back Loan": re.compile(r"bounce\s*back|\bbbl\b", re.IGNORECASE),
     "Hire Purchase": re.compile(r"hire\s*purchase|\bhp\b", re.IGNORECASE),
     "Bank Loan": re.compile(r"\bbank\s*loan\b", re.IGNORECASE),
@@ -46,13 +46,13 @@ LOAN_REMINDERS = {
 }
 
 
-def _find_accounts(tb: pd.DataFrame, pattern: re.Pattern) -> pd.DataFrame:
+def find_accounts_matching(tb: pd.DataFrame, pattern: re.Pattern) -> pd.DataFrame:
     if tb is None or tb.empty:
         return pd.DataFrame()
     return tb[tb["account_name"].astype(str).str.contains(pattern, regex=True, na=False)]
 
 
-def _find_stock_accounts(tb_current: pd.DataFrame) -> pd.DataFrame:
+def find_stock_accounts(tb_current: pd.DataFrame) -> pd.DataFrame:
     """Stock/Inventory/WIP accounts - Xero's own "Inventory" account type,
     or a name match (_STOCK_PATTERN) as a fallback for a TB that doesn't
     use that type."""
@@ -80,7 +80,7 @@ def directors_loan_account_review(
     and (2) an S455 flag plus a drafted year-end balance note when the
     account is in debit (the director owes the company) at the year end."""
     name = "Directors' loan account review (S455 / £10,000 monthly threshold)"
-    dla_accounts = _find_accounts(tb_current, _DLA_PATTERN)
+    dla_accounts = find_accounts_matching(tb_current, DLA_PATTERN)
     if dla_accounts.empty:
         return ReconResult(name, "n/a", "No Directors' Loan/Current Account found in the trial balance.")
 
@@ -138,7 +138,7 @@ def dividend_reserves_review(
     illegal dividend is a real Companies Act problem, not just a
     presentation issue."""
     name = "Dividend vs distributable reserves review"
-    dividend_accounts = _find_accounts(tb_current, _DIVIDEND_PATTERN)
+    dividend_accounts = find_accounts_matching(tb_current, _DIVIDEND_PATTERN)
     if dividend_accounts.empty:
         return ReconResult(name, "n/a", "No dividend account found in the trial balance/nominal activity - no dividend appears to have been declared this year.")
 
@@ -150,7 +150,7 @@ def dividend_reserves_review(
     if dividends_declared == 0.0:
         dividends_declared = abs(_balance(tb_current, codes))
 
-    re_accounts = _find_accounts(tb_comparative, _RETAINED_EARNINGS_PATTERN)
+    re_accounts = find_accounts_matching(tb_comparative, _RETAINED_EARNINGS_PATTERN)
     retained_earnings_b_fwd = -_balance(tb_comparative, re_accounts["account_code"].astype(str).tolist()) if not re_accounts.empty else 0.0
     profit_for_year = float(current_year_profit) if current_year_profit is not None else 0.0
     available_reserves = retained_earnings_b_fwd + profit_for_year
@@ -184,7 +184,7 @@ def petty_cash_running_balance_review(tb_comparative: pd.DataFrame, nominal_acti
     name = "Petty cash running balance review"
 
     def find(tb):
-        return _find_accounts(tb, _PETTY_CASH_PATTERN)
+        return find_accounts_matching(tb, _PETTY_CASH_PATTERN)
 
     petty_cash_accounts = find(tb_comparative) if tb_comparative is not None else pd.DataFrame()
     if petty_cash_accounts.empty and nominal_activity is not None and not nominal_activity.empty:
@@ -249,8 +249,8 @@ def loan_facility_review(
     rows = []
     rollforward_blocks = []
     ties_count = 0
-    for label, pattern in _LOAN_PATTERNS.items():
-        found = _find_accounts(tb_current, pattern)
+    for label, pattern in LOAN_PATTERNS.items():
+        found = find_accounts_matching(tb_current, pattern)
         if found.empty:
             continue
         for _, r in found.iterrows():
@@ -310,7 +310,7 @@ def stock_review(
     if tb_current is None or tb_current.empty:
         return ReconResult(name, "n/a", "No trial balance uploaded.")
 
-    found = _find_stock_accounts(tb_current)
+    found = find_stock_accounts(tb_current)
     if found.empty:
         return ReconResult(name, "n/a", "No Stock/Inventory/WIP account found in the trial balance.")
 

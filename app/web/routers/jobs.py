@@ -1,16 +1,15 @@
 """A job (one client, one period): the job page and its settings."""
-from fastapi import Depends, Form, HTTPException, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from app.reconciliation import paye_reconciliation
-from app.web import auth
-from app.ingest import vat_periods
+
 from app import storage
 from app.core.schemas import PAYE_RECON_TYPES, PERIODS, PLATFORMS, REPORT_LABELS, REPORT_TYPES, VAT_RECON_TYPES
-from fastapi import APIRouter
-from app.web.templating import templates
-
+from app.ingest import vat_periods
 from app.pipeline.generate import summarize_progress
+from app.reconciliation import paye_reconciliation
+from app.web import auth
 from app.web.access import authorize_job
+from app.web.templating import templates
 from app.web.views import SIMPLE_CHECKLIST_TYPES, simple_period_coverage, vat_period_coverage, xero_job_view
 
 router = APIRouter()

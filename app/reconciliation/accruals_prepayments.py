@@ -37,7 +37,7 @@ ACCRUAL_KEYWORDS = ("accrued expense", "accrued expenses", "accrued cost", "accr
 _ACCRUAL_EXCLUDE_KEYWORDS = ("corporation tax", "vat", "paye", "national insurance", "pension")
 
 
-def _find_accounts(tb_current: pd.DataFrame) -> list[tuple[str, str, str]]:
+def find_prepayment_accrual_accounts(tb_current: pd.DataFrame) -> list[tuple[str, str, str]]:
     """Returns (code, name, kind) - kind is "Prepayment" or "Accrual"."""
     if tb_current is None or tb_current.empty:
         return []
@@ -64,7 +64,7 @@ def build_schedule(
     materiality: float = MATERIALITY_AMOUNT,
 ) -> ReconResult:
     name = "Accruals & Prepayments schedule"
-    accounts = _find_accounts(tb_current)
+    accounts = find_prepayment_accrual_accounts(tb_current)
     if not accounts:
         return ReconResult(name, "n/a", "No Prepayment-typed or accrual-named Current Liability accounts found in the trial balance.")
 

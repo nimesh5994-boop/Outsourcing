@@ -512,8 +512,8 @@ def test_pdf_extraction_rejects_a_genuinely_empty_report_instead_of_a_one_column
 
 def test_pdf_with_no_table_raises_clear_error():
     from reportlab.lib.pagesizes import A4
-    from reportlab.platypus import Paragraph, SimpleDocTemplate
     from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate
 
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4)

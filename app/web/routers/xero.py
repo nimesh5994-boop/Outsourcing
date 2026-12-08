@@ -1,13 +1,14 @@
 """Connecting a client to Xero and pulling reports into a job."""
 import os
 from datetime import datetime, timezone
-from fastapi import Depends, Form, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse, Response
-from app.web import auth
-from app import storage
-from app.integrations.xero import api as xero_api, pull as xero_pull
-from fastapi import APIRouter
 
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi.responses import JSONResponse, RedirectResponse, Response
+
+from app import storage
+from app.integrations.xero import api as xero_api
+from app.integrations.xero import pull as xero_pull
+from app.web import auth
 from app.web.access import authorize_client, authorize_job
 
 router = APIRouter()

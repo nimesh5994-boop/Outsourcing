@@ -9,10 +9,10 @@ and TB Lead Schedule's own hand-written column.
 import pandas as pd
 from openpyxl import Workbook
 
-from app.workbook.styles import INPUT_FILL
+from app.workbook.data_sheets import write_data_sheets
 from app.workbook.layout import write_dataframe
 from app.workbook.sheets.trial_balance import build_tb_lead_schedule_formulas
-from app.workbook.data_sheets import write_data_sheets
+from app.workbook.styles import INPUT_FILL
 
 
 def test_write_dataframe_fills_a_comment_column_but_not_others():

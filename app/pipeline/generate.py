@@ -2,6 +2,11 @@
 import io
 import time
 from datetime import date, datetime, timezone
+
+from app import storage
+from app.core import financial_statements
+from app.core.schemas import REPORT_LABELS
+from app.pipeline.canonical_data import job_materiality, load_canonical_data, period_days, period_start
 from app.reconciliation import (
     accruals_prepayments,
     control_accounts,
@@ -22,12 +27,8 @@ from app.review import (
     statutory_deadlines,
 )
 from app.tax import corporation_tax
-from app.core import financial_statements
-from app import storage
 from app.workbook.assembly import build_workbook, build_workbook_into_template
-from app.core.schemas import REPORT_LABELS
 
-from app.pipeline.canonical_data import job_materiality, load_canonical_data, period_days, period_start
 
 def run_pl_variance_review(job: dict, client: dict, materiality: float, variance_pct_threshold: float):
     """Shared by the standalone run route and generate() - computes the

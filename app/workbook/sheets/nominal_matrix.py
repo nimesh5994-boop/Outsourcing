@@ -3,12 +3,13 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment
 from openpyxl.utils import get_column_letter
-from app.workbook.data_sheets import DataRefs, with_row_ids
-from app.reconciliation.nominal_matrix import MatrixResult, build_matrix_row_groups
-from app.workbook.xlformulas import literal, sum_of_values
 
+from app.reconciliation.nominal_matrix import MatrixResult, build_matrix_row_groups
+from app.workbook.data_sheets import DataRefs, with_row_ids
 from app.workbook.layout import write_dataframe, write_title
 from app.workbook.styles import BOLD, BORDER, CURRENCY_FMT, SCHEDULE_FONT, status_fill, status_font, style_header_row
+from app.workbook.xlformulas import literal, sum_of_values
+
 
 def build_matrix_sheet(wb: Workbook, client_name: str, current_label: str, ref: str, result: MatrixResult, header_cells: dict | None = None):
     sheet_name = f"{ref} {result.account_name} Analysis"[:31]

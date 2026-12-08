@@ -1,5 +1,6 @@
 """Clients, their Xero connection, and the saved column mappings for their report formats."""
 from datetime import datetime
+
 from psycopg.types.json import Jsonb
 
 from app.storage.db import get_conn, get_entity, list_entities, new_id, put_entity, with_reconnect

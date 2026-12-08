@@ -4,11 +4,10 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
-from app.workbook.data_sheets import DataRefs
-from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
-from app.core.account_types import PL_ACCOUNT_TYPES
-from app.workbook.xlformulas import cell_ref, quote, sumifs_exact
 
+from app.core.account_types import PL_ACCOUNT_TYPES
+from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
+from app.workbook.data_sheets import DataRefs
 from app.workbook.layout import write_dataframe, write_title
 from app.workbook.styles import (
     AMBER,
@@ -21,6 +20,8 @@ from app.workbook.styles import (
     status_font,
     style_header_row,
 )
+from app.workbook.xlformulas import cell_ref, quote, sumifs_exact
+
 
 def build_tb_lead_schedule(wb: Workbook, client_name: str, current_label: str, ref: str, variance_detail: pd.DataFrame, header_cells: dict | None = None):
     ws = wb.create_sheet(f"{ref} TB Lead Schedule"[:31])

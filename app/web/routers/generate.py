@@ -1,15 +1,15 @@
 """Generating the working paper (with live progress) and downloading it."""
 import json
 from datetime import datetime, timezone
-from fastapi import Depends, Request
-from fastapi.responses import RedirectResponse, Response, StreamingResponse
-from app.web import auth
-from app import storage
-from fastapi import APIRouter
-from app.web.templating import templates
 
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import RedirectResponse, Response, StreamingResponse
+
+from app import storage
 from app.pipeline.generate import GENERATE_STEPS, generate_workbook_steps
+from app.web import auth
 from app.web.access import authorize_job
+from app.web.templating import templates
 
 router = APIRouter()
 

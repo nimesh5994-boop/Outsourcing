@@ -1,13 +1,12 @@
 """A client: its page, template choice, jobs, related parties and per-report notes."""
-from fastapi import Depends, Form, HTTPException, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from app.web import auth
+
 from app import storage
 from app.core.schemas import REPORT_TYPES
-from fastapi import APIRouter
-from app.web.templating import templates
-
+from app.web import auth
 from app.web.access import authorize_client
+from app.web.templating import templates
 from app.web.views import xero_view
 
 router = APIRouter()

@@ -3,13 +3,14 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, PatternFill
 from openpyxl.utils import get_column_letter
-from app.workbook.data_sheets import DataRefs
-from app.reconciliation.fixed_assets import STRAIGHT_LINE, AssetRegisterResult, FixedAssetResult
-from app.core.results import MATERIALITY_AMOUNT
-from app.workbook.xlformulas import literal, quote, sum_of_values, sumifs_exact
 
+from app.core.results import MATERIALITY_AMOUNT
+from app.reconciliation.fixed_assets import STRAIGHT_LINE, AssetRegisterResult, FixedAssetResult
+from app.workbook.data_sheets import DataRefs
 from app.workbook.layout import write_dataframe, write_title
 from app.workbook.styles import AMBER, BORDER, CURRENCY_FMT, SCHEDULE_FONT, status_fill, status_font, style_header_row
+from app.workbook.xlformulas import literal, quote, sum_of_values, sumifs_exact
+
 
 def build_fixed_asset_category_sheet_formulas(
     wb: Workbook, client_name: str, period_label: str, ref: str, result: FixedAssetResult, refs: DataRefs,

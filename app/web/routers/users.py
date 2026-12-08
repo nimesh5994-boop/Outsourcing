@@ -1,14 +1,14 @@
 """A practice's users: list, add, remove and set which clients a preparer may open."""
 import secrets
-from fastapi import Depends, Form, HTTPException, Request
-from fastapi.responses import RedirectResponse
-from app.web import auth
-from app.integrations import mailer
-from app import storage
-from fastapi import APIRouter
-from app.web.templating import templates
 
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi.responses import RedirectResponse
+
+from app import storage
+from app.integrations import mailer
+from app.web import auth
 from app.web.access import authorize_practice
+from app.web.templating import templates
 
 router = APIRouter()
 

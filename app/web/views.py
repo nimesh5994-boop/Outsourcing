@@ -1,8 +1,10 @@
 """View-models for the pages: what the job and client templates need beyond the raw stored records (upload checklists, Xero connection state)."""
 from datetime import date
-from app.ingest import vat_periods
+
 from app import storage
+from app.ingest import vat_periods
 from app.integrations.xero import api as xero_api
+
 
 def vat_period_coverage(job: dict) -> dict | None:
     """For a job that's opted into a VAT scheme (see the vat-setup route

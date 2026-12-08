@@ -23,8 +23,8 @@ consider.
 """
 import pandas as pd
 
-from app.review.compliance_checks import _DLA_PATTERN, _find_accounts
 from app.core.results import ReconResult
+from app.review.compliance_checks import DLA_PATTERN, find_accounts_matching
 
 MATERIALITY_AMOUNT = 500.0
 
@@ -33,7 +33,7 @@ def find_related_party_transactions(
     tb_current: pd.DataFrame | None, nominal_activity: pd.DataFrame | None, threshold: float = MATERIALITY_AMOUNT,
 ) -> ReconResult:
     name = "Related party transactions (per Directors' Loan Account activity)"
-    dla_accounts = _find_accounts(tb_current, _DLA_PATTERN)
+    dla_accounts = find_accounts_matching(tb_current, DLA_PATTERN)
     if dla_accounts.empty or nominal_activity is None or nominal_activity.empty:
         return ReconResult(
             name, "n/a",

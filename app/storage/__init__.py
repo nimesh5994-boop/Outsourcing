@@ -25,6 +25,7 @@ it's looked up by (client, report_type, platform), not by id.
 This package splits that into one module per kind of thing (db, files, practices, users, tokens, templates,
 clients, jobs). Callers use the flat names re-exported here, e.g. `storage.get_job(job_id)`.
 """
+from app.storage import db  # noqa: F401  (tests reset the connection via storage.db)
 from app.storage.clients import (
     create_client,
     delete_client,
@@ -40,7 +41,7 @@ from app.storage.clients import (
 from app.storage.files import delete_file, load_file, save_file
 from app.storage.jobs import add_upload, create_job, delete_job, get_job, list_jobs, save_job
 from app.storage.practices import create_practice, delete_practice, get_practice, list_practices, save_practice
-from app.storage.templates import create_template, DEFAULT_TEMPLATE_CONFIG, get_template, list_templates, save_template
+from app.storage.templates import DEFAULT_TEMPLATE_CONFIG, create_template, get_template, list_templates, save_template
 from app.storage.tokens import (
     create_invite,
     create_password_reset,
@@ -67,4 +68,3 @@ from app.storage.users import (
     set_client_access,
     set_user_password,
 )
-from app.storage import db  # noqa: F401  (tests reset the connection via storage.db)

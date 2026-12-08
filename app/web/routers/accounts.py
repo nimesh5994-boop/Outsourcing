@@ -1,11 +1,12 @@
 """Signing in and out, and the password reset / first-time set-password flows."""
 from datetime import datetime, timedelta
-from fastapi import Form, Request
+
+from fastapi import APIRouter, Form, Request
 from fastapi.responses import RedirectResponse
-from app.web import auth
-from app.integrations import mailer
+
 from app import storage
-from fastapi import APIRouter
+from app.integrations import mailer
+from app.web import auth
 from app.web.templating import templates
 
 router = APIRouter()

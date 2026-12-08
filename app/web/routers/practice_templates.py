@@ -1,12 +1,11 @@
 """A practice's working paper templates: upload, configure and choose the default."""
-from fastapi import Depends, Form, Request, UploadFile
+from fastapi import APIRouter, Depends, Form, Request, UploadFile
 from fastapi.responses import RedirectResponse
-from app.web import auth
-from app import storage
-from fastapi import APIRouter
-from app.web.templating import templates
 
+from app import storage
+from app.web import auth
 from app.web.access import authorize_practice
+from app.web.templating import templates
 
 router = APIRouter()
 

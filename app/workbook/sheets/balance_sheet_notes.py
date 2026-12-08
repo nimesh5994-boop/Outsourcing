@@ -3,14 +3,14 @@ import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.worksheet import Worksheet
-from app.reconciliation.accruals_prepayments import _find_accounts as _find_prepayment_accrual_accounts
-from app.review.compliance_checks import LOAN_REMINDERS, _LOAN_PATTERNS
-from app.workbook.data_sheets import DataRefs
-from app.core.results import ReconResult
-from app.workbook.xlformulas import quote, sumifs_exact
 
+from app.core.results import ReconResult
+from app.reconciliation.accruals_prepayments import find_prepayment_accrual_accounts
+from app.review.compliance_checks import LOAN_PATTERNS, LOAN_REMINDERS
+from app.workbook.data_sheets import DataRefs
 from app.workbook.layout import write_title
 from app.workbook.styles import AMBER, BOLD, BORDER, CURRENCY_FMT, autosize, status_fill, status_font, style_header_row
+from app.workbook.xlformulas import quote, sumifs_exact
 
 BANK_LEAD_HEADERS = ["Account Code", "Account Name", "Draft (per Xero PTB)", "Adjustment", "Total (per WP)",
                      "Comparative", "Statement Closing Balance", "Variance vs Statement"]
@@ -271,7 +271,7 @@ def build_non_current_liabilities_sheet_formulas(
         ws.cell(row=r, column=6, value=comparative_formula).number_format = CURRENCY_FMT
 
         reminder = ""
-        for label, pattern in _LOAN_PATTERNS.items():
+        for label, pattern in LOAN_PATTERNS.items():
             if pattern.search(name):
                 reminder = LOAN_REMINDERS[label]
                 break
@@ -295,7 +295,7 @@ def build_stock_sheet_formulas(
     accounts: pd.DataFrame, refs: DataRefs, header_cells: dict | None = None,
 ) -> Worksheet:
     """Stock/Inventory/WIP - every account the current TB types Inventory,
-    or whose name reads as stock (_find_stock_accounts, shared with
+    or whose name reads as stock (find_stock_accounts, shared with
     compliance_checks.stock_review's own presence-detection check). Same
     Draft + Adjustment = Total build-up as every other balance-sheet note
     schedule here (see build_bank_lead_schedule_formulas); the split into
@@ -402,7 +402,7 @@ def build_prepayments_accruals_sheet_formulas(
     single aggregate total, the same individual-account listing every
     other balance-sheet note schedule in this workbook now uses (see
     build_bank_lead_schedule_formulas). Reuses accruals_prepayments.
-    _find_accounts for detection (Xero's own "Prepayment" account type,
+    find_prepayment_accrual_accounts for detection (Xero's own "Prepayment" account type,
     plus Current Liability accounts whose name reads as an accrual) -
     the same two categories accruals_prepayments.build_schedule already
     identifies, not a second copy of that logic. Same Draft + Adjustment
@@ -422,7 +422,7 @@ def build_prepayments_accruals_sheet_formulas(
     style_header_row(ws, header_row, len(PREPAYMENTS_ACCRUALS_HEADERS))
     data_start_row = header_row + 1
 
-    accounts = _find_prepayment_accrual_accounts(tb_current)
+    accounts = find_prepayment_accrual_accounts(tb_current)
     tb_code_range = refs.tb_current.col_range("account_code")
 
     for i, (code, name, kind) in enumerate(accounts):

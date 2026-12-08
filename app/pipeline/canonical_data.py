@@ -1,12 +1,14 @@
 """Loads a job's confirmed uploads and pulled Xero data into the canonical DataFrames every check and the workbook read, plus the job-level period and materiality helpers."""
 from datetime import date
+
 import pandas as pd
+
+from app import storage
 from app.core.account_types import derive_pl_bs_from_tb
 from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD
-from app.ingest import brightpay_reports, parsers, xero_reports
-from app import storage
-from app.integrations.xero import pull as xero_pull
 from app.core.schemas import PAYE_RECON_TYPES, VAT_RECON_TYPES
+from app.ingest import brightpay_reports, parsers, xero_reports
+from app.integrations.xero import pull as xero_pull
 
 # Canonical field(s) a given (report_type, period) upload feeds into the recon engine under.
 DATA_KEY = {

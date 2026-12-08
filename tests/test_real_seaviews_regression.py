@@ -15,16 +15,15 @@ repo - this is a real client's real financial data), so this whole module
 is skipped anywhere they aren't present, e.g. CI or another machine."""
 from pathlib import Path
 
+import formulas
 import openpyxl
 import pytest
 
-import formulas
-
 from app.core.account_types import derive_pl_bs_from_tb
+from app.ingest import parsers, xero_reports
 from app.reconciliation import accruals_prepayments, control_accounts, fixed_assets, nominal_matrix, recon
 from app.review import compliance_checks
 from app.tax import corporation_tax
-from app.ingest import parsers, xero_reports
 from app.workbook.assembly import build_workbook
 
 REAL_DIR = Path(
@@ -179,10 +178,10 @@ def test_real_etb_xero_ptb_totals_match_the_real_trial_balance(real_seaviews_dat
 
 def test_real_dla_activity_ties_to_the_trial_balance_with_zero_difference(real_seaviews_data, real_seaviews_workbook_path):
     """The DLA is confirmed present for this real client (compliance_checks
-    finds it via _DLA_PATTERN) - its running balance must close to exactly
+    finds it via DLA_PATTERN) - its running balance must close to exactly
     the real TB's own balance for that account, the same zero-diff check
     this session verified by hand against production."""
-    dla_accounts = compliance_checks._find_accounts(real_seaviews_data["tb_current"], compliance_checks._DLA_PATTERN)
+    dla_accounts = compliance_checks.find_accounts_matching(real_seaviews_data["tb_current"], compliance_checks.DLA_PATTERN)
     assert not dla_accounts.empty, "Seaviews' real TB is expected to carry a Directors' Loan Account"
 
     wb = openpyxl.load_workbook(real_seaviews_workbook_path, data_only=False)
@@ -209,7 +208,7 @@ def test_real_prepayments_accruals_schedule_matches_the_real_trial_balance(real_
     own raw TB balance, and (with no journal posted yet on a fresh generate)
     Total must equal Draft - the same £834.00 accrued figure this session
     matched by hand to the live recon summary."""
-    accounts = accruals_prepayments._find_accounts(real_seaviews_data["tb_current"])
+    accounts = accruals_prepayments.find_prepayment_accrual_accounts(real_seaviews_data["tb_current"])
     assert accounts, "Seaviews' real TB is expected to carry at least one prepayment/accrual account"
 
     wb = openpyxl.load_workbook(real_seaviews_workbook_path, data_only=False)

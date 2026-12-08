@@ -1,7 +1,9 @@
 """Authorisation helpers every route uses to load a practice, client or job and check the signed-in user may see it."""
 from fastapi import HTTPException
-from app.web import auth
+
 from app import storage
+from app.web import auth
+
 
 def authorize_practice(user: dict, practice_id: str) -> dict:
     practice = storage.get_practice(practice_id)

@@ -28,8 +28,8 @@ not a schedule per account.
 """
 import pandas as pd
 
-from app.core.results import ReconResult
 from app.core.account_types import PL_ACCOUNT_TYPES
+from app.core.results import ReconResult
 
 NAME = "Trial balance tie-out (opening + movement = closing)"
 TOLERANCE = 0.01  # a rounding allowance, not a materiality judgement - this identity is exact

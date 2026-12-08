@@ -100,7 +100,7 @@ NUMERIC_FIELDS = {
 DATE_FIELDS = {"date", "date_acquired", "payment_date"}
 
 
-def _to_numeric(series: pd.Series) -> pd.Series:
+def to_numeric(series: pd.Series) -> pd.Series:
     cleaned = (
         series.astype(str)
         .str.replace(",", "", regex=False)
@@ -132,7 +132,7 @@ def apply_mapping(source: DataSource, report_type: str, mapping: dict) -> pd.Dat
 
     for field in canonical_fields:
         if field in NUMERIC_FIELDS:
-            out[field] = _to_numeric(out[field])
+            out[field] = to_numeric(out[field])
         else:
             out[field] = out[field].astype(str).replace("nan", "").str.strip()
 

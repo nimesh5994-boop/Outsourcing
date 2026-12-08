@@ -1,5 +1,6 @@
 """The numbered index sheet listing every schedule with its status and any queries raised."""
 from datetime import datetime
+
 from openpyxl.styles import Alignment
 from openpyxl.worksheet.worksheet import Worksheet
 
@@ -12,6 +13,7 @@ from app.workbook.styles import (
     status_font,
     style_header_row,
 )
+
 
 def build_index_sheet(ws: Worksheet, client_name: str, current_label: str, comparative_label: str, entries: list[dict]):
     """Writes the index onto whatever worksheet the caller hands it -

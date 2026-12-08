@@ -14,8 +14,8 @@ between notes.
 import pandas as pd
 from openpyxl import Workbook
 
-from app.workbook.sheets.result import build_recon_sheet
 from app.core.results import ReconResult
+from app.workbook.sheets.result import build_recon_sheet
 
 
 def _notes_detail() -> pd.DataFrame:

@@ -16,8 +16,8 @@ new plumbing.
 """
 import pandas as pd
 
-from app.reconciliation.fixed_assets import _MIGRATION_KEYWORDS
 from app.core.results import ReconResult
+from app.reconciliation.fixed_assets import MIGRATION_KEYWORDS
 
 MIN_TRANSACTIONS_FOR_PATTERN = 5  # need a decent sample before trusting "this contact codes consistently"
 DOMINANT_CODE_MIN_SHARE = 0.75    # one code must account for at least this share of a contact's postings
@@ -31,7 +31,7 @@ def _amount(df: pd.DataFrame) -> pd.Series:
 def _looks_like_migration_entry(row: pd.Series) -> bool:
     """Same signal fixed_assets.py already uses to tell a genuine new
     purchase from a historic-balance migration journal (see its own
-    _MIGRATION_KEYWORDS comment): a suspense/clearing line created when a
+    MIGRATION_KEYWORDS comment): a suspense/clearing line created when a
     client's opening balances were imported is nearly always labelled as
     one somewhere - its own account name, description or reference. Reused
     here for the same reason it matters for duplicates: Xero's own import
@@ -42,7 +42,7 @@ def _looks_like_migration_entry(row: pd.Series) -> bool:
     for a large share of a 3489-transaction "duplicate" flag despite being
     a normal, expected artifact of the import, not a risk."""
     text = f"{row.get('account_name', '')} {row.get('description', '')} {row.get('reference', '')}".lower()
-    return any(k in text for k in _MIGRATION_KEYWORDS)
+    return any(k in text for k in MIGRATION_KEYWORDS)
 
 
 def _has_text(series: pd.Series) -> pd.Series:
