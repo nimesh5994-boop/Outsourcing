@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from app.core.account_types import derive_pl_bs_from_tb
 from app.ingest import mapping, parsers, xero_reports
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
@@ -25,7 +26,7 @@ def canonical_data():
     aged_creditors = xero_reports.parse_aged_report(
         parsers.FileDataSource(SAMPLE_DIR / "aged_payables_current_xero.xlsx"), "supplier"
     )
-    pl_current, bs_current = xero_reports.derive_pl_bs_from_tb(tb_current)
+    pl_current, bs_current = derive_pl_bs_from_tb(tb_current)
 
     vat_source = parsers.FileDataSource(SAMPLE_DIR / "vat_return_current.csv")
     vat_mapping = mapping.suggest_mapping("vat_return", vat_source.raw_columns())

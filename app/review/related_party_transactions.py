@@ -24,7 +24,7 @@ consider.
 import pandas as pd
 
 from app.review.compliance_checks import _DLA_PATTERN, _find_accounts
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 MATERIALITY_AMOUNT = 500.0
 

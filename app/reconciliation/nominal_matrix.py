@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 MAX_CONTRA_COLUMNS = 10
 MATERIALITY_AMOUNT = 500.0

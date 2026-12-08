@@ -9,7 +9,7 @@ looks like miscoding rather than genuinely mixed spend: "BT: 10 postings to
 Telephone, 2 to Light & Heat" is a strong signal the 2 are wrong, not that
 BT provides two different services.
 
-Every check returns a recon.ReconResult (status/message/detail), the same
+Every check returns a core.results.ReconResult (status/message/detail), the same
 shape every other check in this system uses, so these plug straight into
 the existing results list, index sheet, and recon-sheet builder with no
 new plumbing.
@@ -17,7 +17,7 @@ new plumbing.
 import pandas as pd
 
 from app.reconciliation.fixed_assets import _MIGRATION_KEYWORDS
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 MIN_TRANSACTIONS_FOR_PATTERN = 5  # need a decent sample before trusting "this contact codes consistently"
 DOMINANT_CODE_MIN_SHARE = 0.75    # one code must account for at least this share of a contact's postings

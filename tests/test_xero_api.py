@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from app.core.account_types import PL_ACCOUNT_TYPES
 from app.ingest import parsers, xero_reports
 from app.integrations.xero import api as xero_api
 
@@ -91,7 +92,7 @@ def test_account_types_translate_to_the_labels_the_rest_of_the_app_keys_off():
     assert xero_api.account_type_label("SOMETHINGNEW") == "Somethingnew"
     # every label Xero's real exports use for P&L must be recognised as P&L by the existing derive step
     for token in ("REVENUE", "SALES", "DIRECTCOSTS", "OVERHEADS", "EXPENSE", "OTHERINCOME"):
-        assert xero_api.account_type_label(token).lower() in xero_reports.PL_ACCOUNT_TYPES
+        assert xero_api.account_type_label(token).lower() in PL_ACCOUNT_TYPES
 
 
 # ---------- OAuth + client ----------

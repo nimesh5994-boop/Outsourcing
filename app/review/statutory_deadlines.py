@@ -35,7 +35,7 @@ from datetime import date, timedelta
 import pandas as pd
 from dateutil.relativedelta import relativedelta
 
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 LARGE_COMPANY_INSTALMENT_THRESHOLD = 1_500_000.0  # £ augmented profits - above this, quarterly instalments apply instead
 

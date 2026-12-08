@@ -49,9 +49,9 @@ from app.reconciliation.fixed_assets import (
     group_fixed_asset_codes,
 )
 from app.reconciliation.nominal_matrix import MatrixResult, build_matrix_row_groups
-from app.reconciliation.recon import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
+from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
 from app.reconciliation.tb_tieout import NAME as TB_TIEOUT_NAME
-from app.ingest.xero_reports import PL_ACCOUNT_TYPES
+from app.core.account_types import PL_ACCOUNT_TYPES
 from app.workbook.xlformulas import cell_ref, literal, quote, sum_of_values, sumifs_exact
 
 NAVY = "1F3864"

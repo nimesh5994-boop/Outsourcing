@@ -11,7 +11,7 @@ B/S balance check off by the same amount.
 import pandas as pd
 
 from app.core.financial_statements import build_pl_statement
-from app.ingest.xero_reports import derive_pl_bs_from_tb
+from app.core.account_types import derive_pl_bs_from_tb
 
 
 def _tb(rows):

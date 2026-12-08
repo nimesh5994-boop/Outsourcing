@@ -12,6 +12,8 @@ from fastapi.responses import JSONResponse, RedirectResponse, Response, Streamin
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.core.account_types import derive_pl_bs_from_tb
+from app.core.results import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD
 from app.reconciliation import (
     accruals_prepayments,
     control_accounts,
@@ -1892,7 +1894,7 @@ def _load_canonical_data(job: dict) -> dict:
     # and B/S can be derived when they weren't uploaded separately.
     if data.get("tb_current") is not None and not data["tb_current"].empty:
         if data.get("pl_current") is None or data.get("bs_current") is None:
-            pl, bs = xero_reports.derive_pl_bs_from_tb(data["tb_current"])
+            pl, bs = derive_pl_bs_from_tb(data["tb_current"])
             data.setdefault("pl_current", pl)
             data.setdefault("bs_current", bs)
 
@@ -1920,8 +1922,8 @@ def _job_materiality(template: dict | None) -> tuple[float, float]:
     Debtors & Creditors/...), so a template's chosen threshold reaches a
     section whether it's tested on its own or as part of a full run."""
     materiality_cfg = template["config"].get("materiality", {}) if template else {}
-    materiality = float(materiality_cfg.get("default_amount", recon.MATERIALITY_AMOUNT))
-    variance_pct_threshold = float(materiality_cfg.get("variance_pct_threshold", recon.VARIANCE_PCT_THRESHOLD))
+    materiality = float(materiality_cfg.get("default_amount", MATERIALITY_AMOUNT))
+    variance_pct_threshold = float(materiality_cfg.get("variance_pct_threshold", VARIANCE_PCT_THRESHOLD))
     return materiality, variance_pct_threshold
 
 

@@ -20,6 +20,7 @@ import pytest
 
 import formulas
 
+from app.core.account_types import derive_pl_bs_from_tb
 from app.reconciliation import accruals_prepayments, control_accounts, fixed_assets, nominal_matrix, recon
 from app.review import compliance_checks
 from app.tax import corporation_tax
@@ -55,7 +56,7 @@ def real_seaviews_data():
     nominal_comparative = xero_reports.parse_account_transactions(
         parsers.FileDataSource(REAL_DIR / "Seaviews_Weymouth_Ltd_-_Account_Transactions 2025.xlsx")
     )
-    pl_current, bs_current = xero_reports.derive_pl_bs_from_tb(tb_current)
+    pl_current, bs_current = derive_pl_bs_from_tb(tb_current)
     return {
         "tb_current": tb_current, "tb_comparative": tb_comparative,
         "nominal_current": nominal_current, "nominal_comparative": nominal_comparative,

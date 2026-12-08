@@ -33,7 +33,7 @@ reported as a diagnostic candidate (ignoring amount) - "no match" is
 rarely as useful to a preparer as "here's the closest thing, look at the
 difference yourself".
 
-Returns app.recon.ReconResult objects - the same shape every other check
+Returns app.core.results.ReconResult objects - the same shape every other check
 returns - so this plugs into the results list, the job summary, and the
 Excel builder without any of them needing to know this module exists.
 """
@@ -42,7 +42,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 DEFAULT_TOLERANCE = 0.0  # £
 DEFAULT_DATE_WINDOW_DAYS = 60  # HMRC/pension payments trail the period end by days to weeks, never land same-day

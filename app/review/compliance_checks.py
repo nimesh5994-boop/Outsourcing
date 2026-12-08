@@ -8,7 +8,7 @@ human to confirm something outside the data - is a separate manual
 pro-forma tab (see excel_builder.build_compliance_checklist_sheet /
 COMPLIANCE_CHECKLIST_ITEMS), not a data-driven flag.
 
-Every check returns a recon.ReconResult, the same shape every other check
+Every check returns a core.results.ReconResult, the same shape every other check
 in this system uses, so these plug straight into the existing results
 list/index/recon-sheet builder with no new plumbing - same pattern as
 anomaly_detection.py.
@@ -18,7 +18,7 @@ import re
 import pandas as pd
 
 from app.reconciliation import control_accounts
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 DLA_MONTHLY_WITHDRAWAL_THRESHOLD = 10_000.0
 

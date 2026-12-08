@@ -52,7 +52,7 @@ it away would hide that.
 
 Deliberately free of any FastAPI/storage/upload concerns - takes plain
 canonical DataFrames (see models.py: vat_gl / vat_filed_sales /
-vat_filed_purchases) and returns app.recon.ReconResult objects, the
+vat_filed_purchases) and returns app.core.results.ReconResult objects, the
 exact same shape every other check in the pipeline returns, so this
 plugs into the results list, the job summary table, the AI notes
 agent, and the Excel builder without any of them needing to know this
@@ -63,7 +63,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 DEFAULT_TOLERANCE = 0.0  # £ - "Exact Match"
 FLOAT_NOISE_FLOOR = 0.005  # £ - always absorbed regardless of tolerance, to avoid penny/float rounding false positives

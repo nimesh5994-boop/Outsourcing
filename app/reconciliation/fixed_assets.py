@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 MATERIALITY_AMOUNT = 500.0
 

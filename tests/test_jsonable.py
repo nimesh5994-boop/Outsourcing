@@ -6,7 +6,7 @@ importing app.main doesn't connect to one."""
 import pandas as pd
 
 from app.main import _df_columns, _df_to_records, _jsonable, _recon_result_to_dict
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 
 def test_jsonable_converts_a_real_timestamp():

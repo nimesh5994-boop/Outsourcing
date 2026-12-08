@@ -15,7 +15,7 @@ import pandas as pd
 from openpyxl import Workbook
 
 from app.excel_builder import build_recon_sheet
-from app.reconciliation.recon import ReconResult
+from app.core.results import ReconResult
 
 
 def _notes_detail() -> pd.DataFrame:
