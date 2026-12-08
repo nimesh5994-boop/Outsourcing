@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from app import document_detection as dd
-from app import parsers
+from app.ingest import document_detection as dd
+from app.ingest import parsers
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 
@@ -100,7 +100,7 @@ def test_guess_period_uses_vat_return_title_dates_for_range_containment():
     (28 Feb 2025, 153 days away) than the current year-end (28 Feb 2026,
     212 days away), even though it genuinely falls inside the current
     year's own span."""
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     box_summary = _make_generic_workbook(
         ["", "", ""],
@@ -164,7 +164,7 @@ def test_apply_mapping_does_not_swap_day_and_month_on_iso_dates():
         ],
     )
     source = parsers.FileDataSource(content, filename="gl.xlsx")
-    from app import mapping
+    from app.ingest import mapping
     suggestion = mapping.suggest_mapping("nominal_activity", source.raw_columns())
     df = parsers.apply_mapping(source, "nominal_activity", suggestion)
     assert list(df["date"]) == [pd.Timestamp("2025-06-01"), pd.Timestamp("2025-06-15")]
@@ -180,7 +180,7 @@ def test_apply_mapping_still_reads_uk_day_first_dates_correctly():
         [["01/03/2025", "1100", "DEBTORS CONTROL", "INV-1", "Sale", "Acme Ltd", "Invoice", 5000, 0]],
     )
     source = parsers.FileDataSource(content, filename="gl.xlsx")
-    from app import mapping
+    from app.ingest import mapping
     suggestion = mapping.suggest_mapping("nominal_activity", source.raw_columns())
     df = parsers.apply_mapping(source, "nominal_activity", suggestion)
     assert df["date"].iloc[0] == pd.Timestamp("2025-03-01")  # 1 March, not 3 January
@@ -210,7 +210,7 @@ def test_vat_return_box_summary_native_detection_and_parsing():
     top-level VAT cross-check silently had nothing to work with. Now a
     Xero-native report type: try_xero_native must recognise the genuine
     box summary sheet and reject the two that aren't."""
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     box_summary = _make_generic_workbook(
         ["", "", ""],
@@ -259,7 +259,7 @@ def test_vat_box_transactions_splits_one_upload_into_box1_and_box4():
     the detail-row scan must re-enter on every repeated header, not
     assume one header per box. Boxes 6/7 repeat the same transactions
     net-only (no VAT column) and must be skipped as duplicates."""
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     rows = [
         ["Box 1", "VAT due in the period on sales and other outputs", "", "", 100.0, ""],
@@ -319,7 +319,7 @@ def test_vat_box_transactions_handles_the_quarterly_shifted_column_shape():
     data row, immediately discarding it. This reproduces that shifted
     shape and confirms parsing still finds the real header/data by
     content, not by column position."""
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     rows = [
         ["Box 1", "Box 1", "VAT due in the period on sales and other outputs", "", "", 60.0, ""],
@@ -356,7 +356,7 @@ def test_vat_box_transactions_does_not_double_count_ec_acquisition_reclaim():
     VAT amount - found live, a real file's Box 4 sum came out £33.38
     over its own VAT Return summary because of this one pair. Only the
     'Reclaimed VAT' sub-group belongs to Box 4."""
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     rows = [
         ["Box 4", "VAT reclaimed in the period on purchases and other inputs", "", "", 100.0, ""],
@@ -384,7 +384,7 @@ def test_vat_box_transactions_does_not_double_count_ec_acquisition_reclaim():
 
 
 def test_vat_box_transactions_rejects_unrelated_workbook():
-    from app import xero_reports
+    from app.ingest import xero_reports
 
     unrelated = _make_generic_workbook(
         ["Tax Rate", "Net", "VAT"],
@@ -410,7 +410,7 @@ def _make_test_pdf(rows: list[list[str]]) -> bytes:
 
 def test_pdf_table_extraction_round_trip():
     reportlab = pytest.importorskip("reportlab", reason="reportlab is a dev-only dependency for building test PDFs")
-    from app.pdf_extraction import extract_table_from_pdf
+    from app.ingest.pdf_extraction import extract_table_from_pdf
 
     pdf_bytes = _make_test_pdf([
         ["Account Code", "Account Name", "Debit", "Credit"],
@@ -464,7 +464,7 @@ def test_pdf_extraction_falls_back_to_text_strategy_and_finds_the_real_header():
     doc = SimpleDocTemplate(buf, pagesize=A4)
     doc.build([Table(rows)])  # deliberately no TableStyle/GRID - no drawn borders at all
 
-    from app.pdf_extraction import extract_table_from_pdf
+    from app.ingest.pdf_extraction import extract_table_from_pdf
     df = extract_table_from_pdf(buf.getvalue())
 
     assert "Aged Payables Detail" not in df.columns  # the title row must not be mistaken for the header
@@ -505,7 +505,7 @@ def test_pdf_extraction_rejects_a_genuinely_empty_report_instead_of_a_one_column
     doc = SimpleDocTemplate(buf, pagesize=A4)
     doc.build([Table(rows)])  # no GRID - and only ever one cell per row, no real columns
 
-    from app.pdf_extraction import extract_table_from_pdf
+    from app.ingest.pdf_extraction import extract_table_from_pdf
     with pytest.raises(ValueError, match="No table could be found"):
         extract_table_from_pdf(buf.getvalue())
 
@@ -519,6 +519,6 @@ def test_pdf_with_no_table_raises_clear_error():
     doc = SimpleDocTemplate(buf, pagesize=A4)
     doc.build([Paragraph("Just some text, no table here.", getSampleStyleSheet()["Normal"])])
 
-    from app.pdf_extraction import extract_table_from_pdf
+    from app.ingest.pdf_extraction import extract_table_from_pdf
     with pytest.raises(ValueError, match="No table could be found"):
         extract_table_from_pdf(buf.getvalue())

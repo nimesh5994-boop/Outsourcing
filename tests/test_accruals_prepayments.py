@@ -6,7 +6,7 @@ separate tab per account (which control_accounts.py's per-account
 rollforwards already provide individually)."""
 import pandas as pd
 
-from app.accruals_prepayments import build_schedule
+from app.reconciliation.accruals_prepayments import build_schedule
 
 
 def _tb(rows):

@@ -14,7 +14,7 @@ general behaviour:
 """
 from datetime import date
 
-from app.statutory_deadlines import build_result, compute
+from app.review.statutory_deadlines import build_result, compute
 
 
 def test_accounts_deadline_last_day_of_december_goes_to_last_day_of_september():

@@ -19,7 +19,8 @@ import pytest
 pytest.importorskip("formulas")
 import formulas  # noqa: E402
 
-from app import control_accounts, corporation_tax, fixed_assets, nominal_matrix, recon, tb_tieout  # noqa: E402
+from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon, tb_tieout  # noqa: E402
+from app.tax import corporation_tax  # noqa: E402
 from app.excel_builder import build_workbook  # noqa: E402
 
 

@@ -15,13 +15,22 @@ from openpyxl.utils import get_column_letter
 from openpyxl.utils.cell import coordinate_from_string
 from openpyxl.worksheet.worksheet import Worksheet
 
-from app.accruals_prepayments import _find_accounts as _find_prepayment_accrual_accounts
-from app.compliance_checks import LOAN_REMINDERS, _DLA_PATTERN, _LOAN_PATTERNS, _find_accounts, _find_stock_accounts
-from app.control_accounts import ControlAccountResult, build_rollforward as build_control_account_rollforward
-from app.corporation_tax import CTComputation, find_tax_provision_account
-from app.data_sheets import DataRefs, with_row_ids, write_data_sheets
-from app.interco import find_interco_rows
-from app.financial_statements import (
+from app.reconciliation.accruals_prepayments import _find_accounts as _find_prepayment_accrual_accounts
+from app.review.compliance_checks import (
+    LOAN_REMINDERS,
+    _DLA_PATTERN,
+    _LOAN_PATTERNS,
+    _find_accounts,
+    _find_stock_accounts,
+)
+from app.reconciliation.control_accounts import (
+    ControlAccountResult,
+    build_rollforward as build_control_account_rollforward,
+)
+from app.tax.corporation_tax import CTComputation, find_tax_provision_account
+from app.workbook.data_sheets import DataRefs, with_row_ids, write_data_sheets
+from app.reconciliation.interco import find_interco_rows
+from app.core.financial_statements import (
     _BS_CURRENT_ASSETS,
     _BS_CURRENT_LIABILITIES,
     _BS_EQUITY,
@@ -33,12 +42,17 @@ from app.financial_statements import (
     build_bs_statement,
     build_pl_statement,
 )
-from app.fixed_assets import STRAIGHT_LINE, AssetRegisterResult, FixedAssetResult, group_fixed_asset_codes
-from app.nominal_matrix import MatrixResult, build_matrix_row_groups
-from app.recon import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
-from app.tb_tieout import NAME as TB_TIEOUT_NAME
-from app.xero_reports import PL_ACCOUNT_TYPES
-from app.xlformulas import cell_ref, literal, quote, sum_of_values, sumifs_exact
+from app.reconciliation.fixed_assets import (
+    STRAIGHT_LINE,
+    AssetRegisterResult,
+    FixedAssetResult,
+    group_fixed_asset_codes,
+)
+from app.reconciliation.nominal_matrix import MatrixResult, build_matrix_row_groups
+from app.reconciliation.recon import MATERIALITY_AMOUNT, VARIANCE_PCT_THRESHOLD, ReconResult
+from app.reconciliation.tb_tieout import NAME as TB_TIEOUT_NAME
+from app.ingest.xero_reports import PL_ACCOUNT_TYPES
+from app.workbook.xlformulas import cell_ref, literal, quote, sum_of_values, sumifs_exact
 
 NAVY = "1F3864"
 GREEN = "C6EFCE"

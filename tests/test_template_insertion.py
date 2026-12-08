@@ -7,7 +7,8 @@ import copy
 import openpyxl
 import pytest
 
-from app import control_accounts, corporation_tax, fixed_assets, nominal_matrix, recon
+from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
+from app.tax import corporation_tax
 from app.excel_builder import _write_title, build_workbook_into_template
 from app.storage import DEFAULT_TEMPLATE_CONFIG
 

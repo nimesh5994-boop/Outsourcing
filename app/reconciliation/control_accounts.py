@@ -28,8 +28,8 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.fixed_assets import _MIGRATION_KEYWORDS
-from app.recon import ReconResult
+from app.reconciliation.fixed_assets import _MIGRATION_KEYWORDS
+from app.reconciliation.recon import ReconResult
 
 MATERIALITY_AMOUNT = 500.0
 

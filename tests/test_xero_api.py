@@ -13,7 +13,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from app import parsers, xero_api, xero_reports
+from app.ingest import parsers, xero_reports
+from app.integrations.xero import api as xero_api
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 

@@ -42,7 +42,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from app.recon import ReconResult
+from app.reconciliation.recon import ReconResult
 
 DEFAULT_TOLERANCE = 0.0  # £
 DEFAULT_DATE_WINDOW_DAYS = 60  # HMRC/pension payments trail the period end by days to weeks, never land same-day

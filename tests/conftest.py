@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from app import mapping, parsers, xero_reports
+from app.ingest import mapping, parsers, xero_reports
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 

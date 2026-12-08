@@ -27,9 +27,9 @@ from __future__ import annotations
 
 import pandas as pd
 
-from app import mapping, xero_reports
-from app.models import REPORT_SCHEMAS, REPORT_TYPES, REQUIRED_FIELDS
-from app.parsers import DataSource
+from app.ingest import mapping, xero_reports
+from app.core.schemas import REPORT_SCHEMAS, REPORT_TYPES, REQUIRED_FIELDS
+from app.ingest.parsers import DataSource
 
 XERO_NATIVE_REPORT_TYPES = {"trial_balance", "nominal_activity", "aged_debtors", "aged_creditors", "vat_return"}
 

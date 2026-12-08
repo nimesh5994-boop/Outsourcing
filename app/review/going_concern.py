@@ -22,7 +22,7 @@ question.
 """
 import pandas as pd
 
-from app.recon import ReconResult
+from app.reconciliation.recon import ReconResult
 
 MATERIALITY_AMOUNT = 500.0
 

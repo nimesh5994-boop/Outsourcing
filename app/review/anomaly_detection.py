@@ -16,8 +16,8 @@ new plumbing.
 """
 import pandas as pd
 
-from app.fixed_assets import _MIGRATION_KEYWORDS
-from app.recon import ReconResult
+from app.reconciliation.fixed_assets import _MIGRATION_KEYWORDS
+from app.reconciliation.recon import ReconResult
 
 MIN_TRANSACTIONS_FOR_PATTERN = 5  # need a decent sample before trusting "this contact codes consistently"
 DOMINANT_CODE_MIN_SHARE = 0.75    # one code must account for at least this share of a contact's postings

@@ -17,14 +17,15 @@ from openpyxl import Workbook, load_workbook
 pytest.importorskip("formulas")
 import formulas  # noqa: E402
 
-from app import control_accounts as ca  # noqa: E402
-from app import corporation_tax as ct_mod  # noqa: E402
-from app.compliance_checks import _find_stock_accounts  # noqa: E402
-from app import financial_statements as fs  # noqa: E402
-from app import fixed_assets as fa  # noqa: E402
-from app import nominal_matrix as nm  # noqa: E402
-from app import recon, xero_reports as xr  # noqa: E402
-from app.data_sheets import write_data_sheets  # noqa: E402
+from app.reconciliation import control_accounts as ca  # noqa: E402
+from app.tax import corporation_tax as ct_mod  # noqa: E402
+from app.review.compliance_checks import _find_stock_accounts  # noqa: E402
+from app.core import financial_statements as fs  # noqa: E402
+from app.reconciliation import fixed_assets as fa  # noqa: E402
+from app.reconciliation import nominal_matrix as nm  # noqa: E402
+from app.reconciliation import recon  # noqa: E402
+from app.ingest import xero_reports as xr  # noqa: E402
+from app.workbook.data_sheets import write_data_sheets  # noqa: E402
 from app.excel_builder import (  # noqa: E402
     build_asset_register_sheet_formulas,
     build_bank_lead_schedule_formulas,
@@ -41,8 +42,8 @@ from app.excel_builder import (  # noqa: E402
     build_stock_sheet_formulas,
     build_tb_lead_schedule_formulas,
 )
-from app.interco import find_interco_rows  # noqa: E402
-from app.parsers import FileDataSource  # noqa: E402
+from app.reconciliation.interco import find_interco_rows  # noqa: E402
+from app.ingest.parsers import FileDataSource  # noqa: E402
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 

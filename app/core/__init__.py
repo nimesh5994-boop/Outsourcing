@@ -1,0 +1,1 @@
+"""Shared domain model every other package builds on: the result type each check returns, the canonical report schemas, account-type rules and financial statement building. Imports nothing else from the app."""

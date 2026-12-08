@@ -10,7 +10,7 @@ import pandas as pd
 from openpyxl import Workbook
 
 from app.excel_builder import INPUT_FILL, _write_dataframe, build_tb_lead_schedule_formulas
-from app.data_sheets import write_data_sheets
+from app.workbook.data_sheets import write_data_sheets
 
 
 def test_write_dataframe_fills_a_comment_column_but_not_others():

@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from app import vat_periods
+from app.ingest import vat_periods
 
 
 def test_expected_period_ends_quarterly_covers_a_full_accounting_year():

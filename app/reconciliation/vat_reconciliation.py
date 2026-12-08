@@ -63,7 +63,7 @@ from dataclasses import dataclass
 
 import pandas as pd
 
-from app.recon import ReconResult
+from app.reconciliation.recon import ReconResult
 
 DEFAULT_TOLERANCE = 0.0  # £ - "Exact Match"
 FLOAT_NOISE_FLOOR = 0.005  # £ - always absorbed regardless of tolerance, to avoid penny/float rounding false positives

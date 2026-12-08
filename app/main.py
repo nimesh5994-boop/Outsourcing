@@ -12,9 +12,51 @@ from fastapi.responses import JSONResponse, RedirectResponse, Response, Streamin
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app import accruals_prepayments, anomaly_detection, auth, brightpay_reports, compliance_checks, control_accounts, corporation_tax, document_detection, financial_statements, fixed_assets, going_concern, mailer, mapping, nominal_matrix, parsers, paye_reconciliation, pdf_extraction, pl_variance, recon, reconciliation_agent, related_party_transactions, statutory_deadlines, storage, tb_tieout, vat_periods, vat_reconciliation, xero_api, xero_pull, xero_reports
+from app.reconciliation import (
+    accruals_prepayments,
+    control_accounts,
+    fixed_assets,
+    nominal_matrix,
+    paye_reconciliation,
+    recon,
+    tb_tieout,
+    vat_reconciliation,
+)
+from app.review import (
+    anomaly_detection,
+    compliance_checks,
+    going_concern,
+    pl_variance,
+    reconciliation_agent,
+    related_party_transactions,
+    statutory_deadlines,
+)
+from app.web import auth
+from app.ingest import (
+    brightpay_reports,
+    document_detection,
+    mapping,
+    parsers,
+    pdf_extraction,
+    vat_periods,
+    xero_reports,
+)
+from app.tax import corporation_tax
+from app.core import financial_statements
+from app.integrations import mailer
+from app import storage
+from app.integrations.xero import api as xero_api, pull as xero_pull
 from app.excel_builder import build_workbook, build_workbook_into_template
-from app.models import PAYE_RECON_TYPES, PERIODS, PLATFORMS, REPORT_LABELS, REPORT_SCHEMAS, REPORT_TYPES, REQUIRED_FIELDS, VAT_RECON_TYPES
+from app.core.schemas import (
+    PAYE_RECON_TYPES,
+    PERIODS,
+    PLATFORMS,
+    REPORT_LABELS,
+    REPORT_SCHEMAS,
+    REPORT_TYPES,
+    REQUIRED_FIELDS,
+    VAT_RECON_TYPES,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 app = FastAPI(title="Working Paper Automation")

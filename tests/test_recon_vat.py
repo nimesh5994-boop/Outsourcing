@@ -5,7 +5,7 @@ activity postings to VAT-related accounts attached, not just a generic
 "check for timing differences" message with nothing to check against."""
 import pandas as pd
 
-from app.recon import vat_cross_check
+from app.reconciliation.recon import vat_cross_check
 
 VAT_CONTROL_NAMES = ["vat control", "vat liability"]
 

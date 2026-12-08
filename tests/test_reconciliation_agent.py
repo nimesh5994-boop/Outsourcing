@@ -11,7 +11,7 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
-from app import reconciliation_agent as agent
+from app.review import reconciliation_agent as agent
 
 
 def _detail_df():

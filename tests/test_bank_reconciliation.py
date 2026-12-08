@@ -5,7 +5,7 @@ materiality.py with exact-matching fixture names), so the fuzzy-match
 fallback's real behaviour had never actually been exercised."""
 import pandas as pd
 
-from app import recon
+from app.reconciliation import recon
 
 
 def _stmt(account_name, closing_balance, statement_date="2025-12-31"):

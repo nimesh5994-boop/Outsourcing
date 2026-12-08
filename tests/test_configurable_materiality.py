@@ -9,15 +9,20 @@ the concrete evidence that the parameter is actually read, not just
 accepted and ignored."""
 import pandas as pd
 
-from app.accruals_prepayments import build_schedule as accruals_build_schedule
-from app.control_accounts import build_all_rollforwards, build_rollforward
-from app.corporation_tax import compute as ct_compute
-from app.financial_statements import build_bs_statement
-from app.fixed_assets import category_level_rollforward
-from app.going_concern import assess as going_concern_assess
-from app.nominal_matrix import build_matrix
-from app.recon import bank_reconciliation, debtors_creditors_control_recon, run_all_recons, variance_analysis
-from app.related_party_transactions import find_related_party_transactions
+from app.reconciliation.accruals_prepayments import build_schedule as accruals_build_schedule
+from app.reconciliation.control_accounts import build_all_rollforwards, build_rollforward
+from app.tax.corporation_tax import compute as ct_compute
+from app.core.financial_statements import build_bs_statement
+from app.reconciliation.fixed_assets import category_level_rollforward
+from app.review.going_concern import assess as going_concern_assess
+from app.reconciliation.nominal_matrix import build_matrix
+from app.reconciliation.recon import (
+    bank_reconciliation,
+    debtors_creditors_control_recon,
+    run_all_recons,
+    variance_analysis,
+)
+from app.review.related_party_transactions import find_related_party_transactions
 
 
 def _tb(rows):

@@ -9,8 +9,8 @@ building this feature, since getting this backwards silently inverts
 the whole analysis (a working-capital deficit would read as a surplus)."""
 import pandas as pd
 
-from app.financial_statements import build_bs_statement
-from app.going_concern import assess
+from app.core.financial_statements import build_bs_statement
+from app.review.going_concern import assess
 
 
 def _bs(rows):

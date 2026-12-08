@@ -22,7 +22,7 @@ import re
 
 import pandas as pd
 
-from app.parsers import DataSource
+from app.ingest.parsers import DataSource
 
 _MONTH_HEADER_RE = re.compile(r"^Month\s+\d+\s+\(Ending\s+(.+)\)$")
 _ANNUAL_SUMMARY_RE = re.compile(r"^Months?\s+\d+\s+to\s+\d+\s+\(Summary\)$")

@@ -5,7 +5,7 @@ one-to-one passes plus, cash basis only, two bounded combination-matching
 passes)."""
 import pandas as pd
 
-from app.vat_reconciliation import VatReconSettings, reconcile, reconcile_box
+from app.reconciliation.vat_reconciliation import VatReconSettings, reconcile, reconcile_box
 
 
 def _gl(rows):
@@ -109,7 +109,7 @@ def test_cash_basis_uses_payment_date_with_fallback_to_transaction_date():
     filed = _filed([
         {"date": pd.Timestamp("2025-02-10"), "reference": "", "contact": "Acme Ltd", "net_amount": 1000.0, "vat_amount": 200.0},
     ])
-    from app.vat_reconciliation import match_box, _prepare_pool
+    from app.reconciliation.vat_reconciliation import match_box, _prepare_pool
 
     accrual_settings = VatReconSettings(accounting_basis="accrual")
     matched, _, _ = match_box(_prepare_pool(gl, accrual_settings), filed, accrual_settings)

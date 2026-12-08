@@ -7,7 +7,12 @@ import openpyxl
 import pandas as pd
 import pytest
 
-from app import anomaly_detection, compliance_checks, control_accounts, corporation_tax, document_detection, excel_builder, financial_statements, fixed_assets, mapping, nominal_matrix, parsers, recon, xero_reports
+from app.review import anomaly_detection, compliance_checks
+from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
+from app.tax import corporation_tax
+from app.ingest import document_detection, mapping, parsers, xero_reports
+from app import excel_builder
+from app.core import financial_statements
 from app.excel_builder import build_workbook
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"

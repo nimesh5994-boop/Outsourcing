@@ -11,7 +11,7 @@ Two layers:
 import re
 
 from app import storage
-from app.models import REPORT_SCHEMAS
+from app.core.schemas import REPORT_SCHEMAS
 
 
 def _normalise(header: str) -> str:

@@ -20,7 +20,7 @@ checks, the debtors/creditors aged-listing breakdown) is covered by
 tests/test_pipeline.py and tests/test_formulas.py - not repeated here."""
 import pandas as pd
 
-from app import control_accounts as ca
+from app.reconciliation import control_accounts as ca
 
 
 def _nom_row(date, code, name, debit=0.0, credit=0.0, description="", reference="", contact=""):

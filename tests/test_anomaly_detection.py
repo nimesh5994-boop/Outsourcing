@@ -4,7 +4,7 @@ manual journals posted on a weekend."""
 import pandas as pd
 import pytest
 
-from app import anomaly_detection as ad
+from app.review import anomaly_detection as ad
 
 
 def _row(date, code, name, contact, debit=0.0, credit=0.0, reference="", description="", source_type="Bill", vat=0.0):

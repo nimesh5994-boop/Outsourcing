@@ -3020,7 +3020,8 @@ def test_admin_create_user_provisions_a_working_login_with_no_email_involved(htt
     """Covers the ops escape hatch for a person with no real mailbox: the
     account is created active (no pending setup token) and logs in with
     the exact password given, with no email ever sent."""
-    from app import mailer, storage
+    from app.integrations import mailer
+    from app import storage
     monkeypatch.setenv("ADMIN_SECRET", "s3cret")
     sent = []
     monkeypatch.setattr(mailer, "send_new_user_email", lambda *a: sent.append(a) or True)
@@ -3080,7 +3081,7 @@ def test_admin_create_invite_emails_the_link_and_lists_it(http_client, monkeypat
         sent["invite_link"] = invite_link
         return True
 
-    from app import mailer
+    from app.integrations import mailer
     monkeypatch.setattr(mailer, "send_invite_email", _fake_send)
 
     c = http_client
@@ -3098,7 +3099,7 @@ def test_admin_create_invite_emails_the_link_and_lists_it(http_client, monkeypat
 
 def test_admin_create_invite_reports_when_email_delivery_fails(http_client, monkeypatch):
     monkeypatch.setenv("ADMIN_SECRET", "s3cret")
-    from app import mailer
+    from app.integrations import mailer
     monkeypatch.setattr(mailer, "send_invite_email", lambda to_email, invite_link: False)
 
     c = http_client
@@ -3149,7 +3150,7 @@ def test_forgot_password_emails_a_reset_link_for_a_known_account(http_client, mo
         sent["reset_link"] = reset_link
         return True
 
-    from app import mailer
+    from app.integrations import mailer
     monkeypatch.setattr(mailer, "send_password_reset_email", _fake_send)
 
     resp = http_client.post("/forgot-password", data={"email": "Reset-Me@acme.test"}, follow_redirects=False)
@@ -3163,7 +3164,7 @@ def test_forgot_password_emails_a_reset_link_for_a_known_account(http_client, mo
 def test_forgot_password_gives_the_same_response_for_an_unknown_email(http_client, monkeypatch):
     """No enumeration signal: an email that isn't registered gets the exact
     same redirect as one that is, and nothing gets sent."""
-    from app import mailer
+    from app.integrations import mailer
     calls = []
     monkeypatch.setattr(mailer, "send_password_reset_email", lambda *a: calls.append(a) or True)
 
@@ -3258,7 +3259,7 @@ def test_adding_a_user_emails_a_setup_link_instead_of_taking_a_password(http_cli
         sent["setup_link"] = setup_link
         return True
 
-    from app import mailer
+    from app.integrations import mailer
     monkeypatch.setattr(mailer, "send_new_user_email", _fake_send)
 
     resp = http_client.post(f"/practices/{practice_id}/users", data={

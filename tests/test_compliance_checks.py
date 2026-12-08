@@ -5,7 +5,7 @@ facility detection."""
 import pandas as pd
 import pytest
 
-from app import compliance_checks as cc
+from app.review import compliance_checks as cc
 
 
 def _tb_row(code, name, account_type, debit, credit):

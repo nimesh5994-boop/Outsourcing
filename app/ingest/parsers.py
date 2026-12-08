@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.models import REPORT_SCHEMAS
+from app.core.schemas import REPORT_SCHEMAS
 
 
 class DataSource(ABC):
@@ -58,7 +58,7 @@ class FileDataSource(DataSource):
         if self._df is None:
             handle = io.BytesIO(self._buffer) if self._buffer is not None else self.file_path
             if self._suffix == ".pdf":
-                from app.pdf_extraction import extract_table_from_pdf
+                from app.ingest.pdf_extraction import extract_table_from_pdf
 
                 content = self._buffer if self._buffer is not None else self.file_path.read_bytes()
                 self._df = extract_table_from_pdf(content)

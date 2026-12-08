@@ -28,8 +28,8 @@ not a schedule per account.
 """
 import pandas as pd
 
-from app.recon import ReconResult
-from app.xero_reports import PL_ACCOUNT_TYPES
+from app.reconciliation.recon import ReconResult
+from app.ingest.xero_reports import PL_ACCOUNT_TYPES
 
 NAME = "Trial balance tie-out (opening + movement = closing)"
 TOLERANCE = 0.01  # a rounding allowance, not a materiality judgement - this identity is exact

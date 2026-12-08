@@ -20,10 +20,11 @@ import pytest
 
 import formulas
 
-from app import (
-    accruals_prepayments, compliance_checks, control_accounts, corporation_tax,
-    excel_builder, fixed_assets, nominal_matrix, parsers, recon, xero_reports,
-)
+from app.reconciliation import accruals_prepayments, control_accounts, fixed_assets, nominal_matrix, recon
+from app.review import compliance_checks
+from app.tax import corporation_tax
+from app import excel_builder
+from app.ingest import parsers, xero_reports
 from app.excel_builder import build_workbook
 
 REAL_DIR = Path(

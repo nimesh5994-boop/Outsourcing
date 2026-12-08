@@ -7,8 +7,8 @@ directly (synthetic company/employee names - no real client data) rather
 than going through the generic column-mapping path."""
 import pandas as pd
 
-from app.brightpay_reports import parse_p32, parse_payroll_summary, parse_pensions, try_brightpay_native
-from app.parsers import FileDataSource
+from app.ingest.brightpay_reports import parse_p32, parse_payroll_summary, parse_pensions, try_brightpay_native
+from app.ingest.parsers import FileDataSource
 
 PAYROLL_SUMMARY_CSV = (
     "Name,Surname,Gross pay,Taxable gross,Tax,NIC-able gross,Employee NICs,"

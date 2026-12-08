@@ -13,7 +13,8 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-from app import storage, xero_api
+from app import storage
+from app.integrations.xero import api as xero_api
 
 JOURNAL_PAGE_SIZE = 100
 DEFAULT_BATCH_SECONDS = 35

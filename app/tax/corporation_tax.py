@@ -21,8 +21,8 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from app.tax_rates import CT_RATES, CTRates
-from app.xero_reports import PL_ACCOUNT_TYPES
+from app.tax.tax_rates import CT_RATES, CTRates
+from app.ingest.xero_reports import PL_ACCOUNT_TYPES
 
 MATERIALITY_AMOUNT = 500.0
 

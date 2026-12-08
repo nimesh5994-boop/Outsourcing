@@ -5,7 +5,7 @@ related-party identity), then scans the rest of nominal activity for
 postings to those same contacts outside the DLA account."""
 import pandas as pd
 
-from app.related_party_transactions import find_related_party_transactions
+from app.review.related_party_transactions import find_related_party_transactions
 
 
 def _tb(rows):

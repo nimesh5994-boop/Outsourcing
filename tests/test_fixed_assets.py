@@ -19,7 +19,7 @@ tests/test_pipeline.py and tests/test_formulas.py - not repeated here."""
 import pandas as pd
 import pytest
 
-from app import fixed_assets as fa
+from app.reconciliation import fixed_assets as fa
 
 
 def _fa_tb_row(code, name, account_type, debit, credit):

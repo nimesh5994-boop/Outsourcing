@@ -2,7 +2,7 @@
 app/pl_variance.py. No database needed."""
 import pandas as pd
 
-from app import pl_variance
+from app.review import pl_variance
 
 
 def _pl(rows):

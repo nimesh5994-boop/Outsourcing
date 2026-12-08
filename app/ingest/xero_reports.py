@@ -13,7 +13,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from app.parsers import DataSource, _to_numeric
+from app.ingest.parsers import DataSource, _to_numeric
 
 TOTAL_PREFIX = "Total "
 

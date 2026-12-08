@@ -7,7 +7,13 @@ totals against a keyword-matched contact - real payroll bookkeeping
 settles those as one lump payment a month, not per employee."""
 import pandas as pd
 
-from app.paye_reconciliation import PayeReconSettings, reconcile, reconcile_hmrc, reconcile_net_pay, reconcile_pension
+from app.reconciliation.paye_reconciliation import (
+    PayeReconSettings,
+    reconcile,
+    reconcile_hmrc,
+    reconcile_net_pay,
+    reconcile_pension,
+)
 
 
 def _gl(rows):

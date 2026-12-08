@@ -8,7 +8,7 @@ opening figures for the same account.
 """
 import pandas as pd
 
-from app.tb_tieout import build_tieout
+from app.reconciliation.tb_tieout import build_tieout
 
 
 def _tb(rows):

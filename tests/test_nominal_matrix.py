@@ -17,7 +17,7 @@ pivoting, multi-code-split flagging) is covered by tests/test_pipeline.py
 and tests/test_formulas.py - not repeated here."""
 import pandas as pd
 
-from app import nominal_matrix as nm
+from app.reconciliation import nominal_matrix as nm
 
 
 def _row(date, code, name, debit=0.0, credit=0.0, contra_code="", contra_name="",

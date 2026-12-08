@@ -14,7 +14,8 @@ import openpyxl
 import pandas as pd
 import pytest
 
-from app import parsers, xero_api, xero_reports
+from app.ingest import parsers, xero_reports
+from app.integrations.xero import api as xero_api
 from tests.test_storage_and_routes import _signup, http_client, pytestmark  # noqa: F401  (fixture + DB skip marker)
 from tests.test_xero_api import MS_2025_06_15, _journal, _line, _tb_report
 
@@ -263,7 +264,8 @@ def test_ledger_pull_resumes_across_batches_and_keeps_only_period_journals(http_
     _connect(c, client_id)
     c.post(f"/jobs/{job_id}/xero/pull")
 
-    from app import storage, xero_pull
+    from app import storage
+    from app.integrations.xero import pull as xero_pull
     job = storage.get_job(job_id)
     assert job["xero_pull"]["journals"]["status"] == "not_started"
     xc, _ = __import__("app.main", fromlist=["_xero_client"])._xero_client(client_id)
