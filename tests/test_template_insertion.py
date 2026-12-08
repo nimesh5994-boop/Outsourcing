@@ -9,7 +9,8 @@ import pytest
 
 from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
 from app.tax import corporation_tax
-from app.excel_builder import _write_title, build_workbook_into_template
+from app.workbook.layout import write_title
+from app.workbook.assembly import build_workbook_into_template
 from app.storage import DEFAULT_TEMPLATE_CONFIG
 
 
@@ -155,7 +156,7 @@ def test_formula_linked_schedules_still_reference_data_sheets_in_template_mode(t
 
 def test_write_title_default_uses_a1_a2_a3():
     ws = openpyxl.Workbook().active
-    next_row = _write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", ref="1")
+    next_row = write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", ref="1")
     assert ws["A1"].value == "ACME LTD"
     assert ws["A2"].value == "YEAR ENDED 31 DECEMBER 2025"
     assert ws["A3"].value == "1  TB LEAD SCHEDULE"
@@ -168,7 +169,7 @@ def test_write_title_honours_custom_header_cells_and_computes_content_row():
     # in column B rather than column A
     ws = openpyxl.Workbook().active
     header_cells = {"client_name_cell": "B1", "period_cell": "B2", "schedule_title_cell": "B3"}
-    next_row = _write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", ref="1", header_cells=header_cells)
+    next_row = write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", ref="1", header_cells=header_cells)
     assert ws["B1"].value == "ACME LTD"
     assert ws["B2"].value == "YEAR ENDED 31 DECEMBER 2025"
     assert ws["B3"].value == "1  TB LEAD SCHEDULE"
@@ -182,7 +183,7 @@ def test_write_title_content_row_follows_the_lowest_configured_header_cell():
     # in a newer real template) needs schedule content pushed down further
     ws = openpyxl.Workbook().active
     header_cells = {"client_name_cell": "B1", "period_cell": "B2", "schedule_title_cell": "A5"}
-    next_row = _write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", header_cells=header_cells)
+    next_row = write_title(ws, "Acme Ltd", "Year ended 31 December 2025", "TB LEAD SCHEDULE", header_cells=header_cells)
     assert next_row == 7  # max row (5) + 2
 
 

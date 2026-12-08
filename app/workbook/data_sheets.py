@@ -196,7 +196,7 @@ def write_data_sheets(
     """journals_ref, when given, is (sheet_name, first_data_row, last_data_row)
     for the Journals sheet's typed-entry range (see JournalsRef) - computed
     by the caller *before* that sheet is actually built (excel_builder's
-    _title_end_row lets it know the row without needing the sheet to exist
+    title_end_row lets it know the row without needing the sheet to exist
     yet), so DATA_TB_Current's own balance column can carry a live formula
     back to it: every downstream schedule that reads DATA_TB_Current's
     balance (directly, or via the P&L/B/S lookup below) sees whatever

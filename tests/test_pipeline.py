@@ -11,9 +11,9 @@ from app.review import anomaly_detection, compliance_checks
 from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon
 from app.tax import corporation_tax
 from app.ingest import document_detection, mapping, parsers, xero_reports
-from app import excel_builder
+from app.workbook.sheets.review import COMPLIANCE_CHECKLIST_ITEMS
 from app.core import financial_statements
-from app.excel_builder import build_workbook
+from app.workbook.assembly import build_workbook
 
 SAMPLE_DIR = Path(__file__).resolve().parent.parent / "sample_data"
 
@@ -469,7 +469,7 @@ def test_full_workbook_includes_anomaly_and_compliance_checks(tmp_path, canonica
     assert any("Compliance Checklist" in s for s in reopened.sheetnames)
     checklist_ws = next(reopened[s] for s in reopened.sheetnames if "Compliance Checklist" in s)
     non_empty_rows = sum(1 for row in checklist_ws.iter_rows() if row[0].value)
-    assert non_empty_rows > len(excel_builder.COMPLIANCE_CHECKLIST_ITEMS)  # title rows + every checklist line
+    assert non_empty_rows > len(COMPLIANCE_CHECKLIST_ITEMS)  # title rows + every checklist line
 
     # the automated checks (DLA/dividend/petty cash/loan) show up as their
     # own recon-style sheets too, not just the static manual checklist

@@ -48,7 +48,7 @@ from app.core import financial_statements
 from app.integrations import mailer
 from app import storage
 from app.integrations.xero import api as xero_api, pull as xero_pull
-from app.excel_builder import build_workbook, build_workbook_into_template
+from app.workbook.assembly import build_workbook, build_workbook_into_template
 from app.core.schemas import (
     PAYE_RECON_TYPES,
     PERIODS,

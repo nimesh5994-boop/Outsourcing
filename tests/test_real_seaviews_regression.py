@@ -24,9 +24,8 @@ from app.core.account_types import derive_pl_bs_from_tb
 from app.reconciliation import accruals_prepayments, control_accounts, fixed_assets, nominal_matrix, recon
 from app.review import compliance_checks
 from app.tax import corporation_tax
-from app import excel_builder
 from app.ingest import parsers, xero_reports
-from app.excel_builder import build_workbook
+from app.workbook.assembly import build_workbook
 
 REAL_DIR = Path(
     r"C:\Users\Nimesh\OneDrive - Affinity Associates Ltd\Documents\CAPTO APP CONTENT\WP auto setup\WP_sample"

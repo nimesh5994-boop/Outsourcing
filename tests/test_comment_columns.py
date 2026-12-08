@@ -3,13 +3,15 @@ Tie-Out's opening balance disagreements, Loan/Stock reviews, P&L Variance
 Review, TB Lead Schedule) uses the same "Comment" convention: a genuinely
 blank cell filled with the pale-yellow "type here" convention
 (excel_builder.INPUT_FILL). Covers the two mechanisms that produce it:
-excel_builder._write_dataframe (any column literally named "Comment")
+the workbook layout module write_dataframe (any column literally named "Comment")
 and TB Lead Schedule's own hand-written column.
 """
 import pandas as pd
 from openpyxl import Workbook
 
-from app.excel_builder import INPUT_FILL, _write_dataframe, build_tb_lead_schedule_formulas
+from app.workbook.styles import INPUT_FILL
+from app.workbook.layout import write_dataframe
+from app.workbook.sheets.trial_balance import build_tb_lead_schedule_formulas
 from app.workbook.data_sheets import write_data_sheets
 
 
@@ -17,7 +19,7 @@ def test_write_dataframe_fills_a_comment_column_but_not_others():
     wb = Workbook()
     ws = wb.active
     df = pd.DataFrame([{"Account": "1000", "Amount": 500.0, "Comment": ""}])
-    _write_dataframe(ws, df, start_row=1)
+    write_dataframe(ws, df, start_row=1)
 
     assert ws.cell(row=2, column=1).fill.fgColor.rgb != INPUT_FILL.fgColor.rgb  # Account
     assert ws.cell(row=2, column=2).fill.fgColor.rgb != INPUT_FILL.fgColor.rgb  # Amount

@@ -21,7 +21,7 @@ import formulas  # noqa: E402
 
 from app.reconciliation import control_accounts, fixed_assets, nominal_matrix, recon, tb_tieout  # noqa: E402
 from app.tax import corporation_tax  # noqa: E402
-from app.excel_builder import build_workbook  # noqa: E402
+from app.workbook.assembly import build_workbook  # noqa: E402
 
 
 def _evaluate(path) -> dict:

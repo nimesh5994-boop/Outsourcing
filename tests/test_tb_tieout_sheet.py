@@ -13,7 +13,7 @@ import pandas as pd
 
 from app.reconciliation import tb_tieout
 from app.workbook.data_sheets import write_data_sheets
-from app.excel_builder import build_tb_tieout_sheet_formulas
+from app.workbook.sheets.trial_balance import build_tb_tieout_sheet_formulas
 
 
 def _tb(rows):
