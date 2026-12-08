@@ -9,7 +9,7 @@ pytestmark = requires_database
 
 def _activate_user(c: TestClient, email: str, password: str) -> None:
     """Completes the invite-based user setup a partner's "Add a user" kicks
-    off (see create_user in main.py): looks up the pending setup token
+    off (see create_user in web/routers/users.py): looks up the pending setup token
     directly through storage - equivalent to the new user clicking the
     emailed link - and submits the password they're choosing."""
     from app import storage

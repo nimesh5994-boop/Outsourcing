@@ -13,7 +13,7 @@ Roles, each scoped to exactly one practice per user:
   preparer - only the clients explicitly granted via client_access; no
              template or user management
 
-Password hashes are computed by callers (main.py) via hash_password() and
+Password hashes are computed by callers (the routes) via hash_password() and
 passed into storage.create_user() as plain strings - this module imports
 storage (to load users / check client access), so storage can't import
 back into this module without a cycle.

@@ -1,6 +1,6 @@
 """Interco Debtor/Creditor detection - which Aged Debtors/Creditors
 contacts are related parties, per the client's own maintained name list
-(see main.py's save_related_party_names). Not derivable from the aged
+(see save_related_party_names in web/routers/clients.py). Not derivable from the aged
 report or Trial Balance alone - a related-company relationship is
 knowledge the preparer already has, not a pattern in the numbers."""
 import pandas as pd

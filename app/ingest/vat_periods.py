@@ -1,7 +1,7 @@
 """Auto-generates the VAT filing periods a job should expect from a single
 one-time choice of VAT scheme (quarterly/monthly), so a preparer doesn't
 have to work out which quarters/months to expect and chase each one down
-by hand. See main.py's vat-setup route and the VAT Return upload section
+by hand. See the vat-setup route (web/routers/jobs.py) and the VAT Return upload section
 in job_detail.html, which shows each expected period as covered/missing
 against what's actually been uploaded (matched by each upload's own
 detected period-end date - see document_detection.guess_period and

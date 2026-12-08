@@ -21,7 +21,7 @@ Three independent guesses, in order of reliability:
      one is probably the comparative" - matches the common real workflow
      of uploading this year's export, then last year's.
 None of these guesses are ever auto-accepted without a human seeing them
-first - see the confirm step in main.py's upload route.
+first - see the confirm step in the upload route (web/routers/uploads.py).
 """
 from __future__ import annotations
 

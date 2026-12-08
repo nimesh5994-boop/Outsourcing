@@ -1,11 +1,11 @@
-"""End-to-end verification of the Journals sheet (see excel_builder.
+"""End-to-end verification of the Journals sheet (see workbook.sheets.trial_balance.
 build_journals_sheet_formulas and data_sheets.JournalsRef) - the single
 place a preparer posts a narrated adjusting journal, replacing what used
 to be a flat, unnamed Adjustment cell typed directly onto the TB Tie-Out
 sheet.
 
 Builds a real workbook through the actual pipeline (recon.run_all_recons +
-tb_tieout.build_tieout, same as main.py's generation step), types a
+tb_tieout.build_tieout, same as the generate pipeline's step), types a
 journal row into the Journals sheet, and uses the `formulas` library to
 *evaluate* the result - not just eyeball the formula strings - confirming
 the journal reaches DATA_TB_Current's balance and, through it, the P&L

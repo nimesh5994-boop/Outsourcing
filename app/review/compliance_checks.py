@@ -5,7 +5,7 @@ that can be answered from data this system already ingests (TB, nominal
 activity). The rest of that checklist - "agreement received?", "CT
 liability checked against HMRC login?", and similar items that need a
 human to confirm something outside the data - is a separate manual
-pro-forma tab (see excel_builder.build_compliance_checklist_sheet /
+pro-forma tab (see workbook.sheets.review.build_compliance_checklist_sheet /
 COMPLIANCE_CHECKLIST_ITEMS), not a data-driven flag.
 
 Every check returns a core.results.ReconResult, the same shape every other check
@@ -35,7 +35,7 @@ LOAN_PATTERNS = {
 _STOCK_PATTERN = re.compile(r"\bstock\b|\binventory\b|\bwork[\s-]in[\s-]progress\b|\bwip\b", re.IGNORECASE)
 
 # Module-level (not just local to loan_facility_review) so
-# excel_builder.build_non_current_liabilities_sheet_formulas can show the
+# workbook.sheets.balance_sheet_notes.build_non_current_liabilities_sheet_formulas can show the
 # same reminder text against a recognised facility, rather than a second
 # copy of this wording drifting out of sync with this one.
 LOAN_REMINDERS = {

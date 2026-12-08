@@ -5,7 +5,7 @@ shapes here are Xero's documented structure as understood when this was
 written - the converters key off header names and the account-id attribute
 rather than fixed positions to tolerate variation, and the first pull
 against a real organisation should be checked against the raw report the
-app stores with each pull (see main.py's xero pull route)."""
+app stores with each pull (see the Xero pull route in web/routers/xero.py)."""
 import json
 import urllib.parse
 

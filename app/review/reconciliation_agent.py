@@ -2,7 +2,7 @@
 
 Deliberately narrow and clearly separated from the deterministic engine
 (recon.py, control_accounts.py, etc. make no API calls and never will -
-this module is called from outside them, in main.py's generate(), and
+this module is called from outside them, in the generate pipeline (pipeline/generate.py), and
 only ever *adds* a note to an already-computed ReconResult; it never
 changes a status or a number). The model sees exactly what a human
 reviewer already sees - the flagged check's own detail tables and the
@@ -11,7 +11,7 @@ a short, hedged suggestion of where to look, not a verdict. Every note
 that reaches the workbook is prefixed so it's unmistakably AI-assisted,
 not a system finding.
 
-Off by default (see DEFAULT_TEMPLATE_CONFIG in storage.py); requires
+Off by default (see DEFAULT_TEMPLATE_CONFIG in storage/templates.py); requires
 ANTHROPIC_API_KEY. Any failure (missing key, API error, timeout) degrades
 to no note rather than breaking generation - a working paper must still
 generate correctly with zero AI involvement.

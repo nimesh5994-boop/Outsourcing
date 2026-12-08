@@ -67,7 +67,7 @@ def real_seaviews_workbook_path(tmp_path_factory, real_seaviews_data):
     data = real_seaviews_data
     results = recon.run_all_recons(data)
     # accruals_prepayments.build_schedule is computed inline as part of the
-    # real generate() pipeline's own results list (app/main.py ~line 1908),
+    # real generate() pipeline's own results list (app/pipeline/generate.py),
     # not inside recon.run_all_recons - omitting it here would silently skip
     # the whole Prepayments & Accrued Income schedule in the built workbook.
     results = results + [accruals_prepayments.build_schedule(

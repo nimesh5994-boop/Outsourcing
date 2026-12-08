@@ -34,7 +34,7 @@ def _vat_return_box_summary_workbook(period_text: str, box1: float, box4: float,
 def test_quarterly_vat_returns_are_summed_into_one_annual_total_per_year(http_client):
     """A client who files quarterly needs several VAT Return uploads
     combined into one annual figure per year before the VAT cross-check
-    against the TB means anything - see main.py's load_canonical_data
+    against the TB means anything - see pipeline/canonical_data.py's load_canonical_data
     handling of report_type "vat_return"/"vat_return_comparative". Three
     quarters land in the job's current year, one lands in the comparative
     year (by the quarter's own title-row dates, not upload order), and
@@ -93,7 +93,7 @@ def test_quarterly_vat_returns_are_summed_into_one_annual_total_per_year(http_cl
 
 
 def test_vat_setup_wizard_flags_missing_filing_periods(http_client):
-    """The VAT period wizard (main.py's /jobs/{id}/vat-setup route and
+    """The VAT period wizard (the /jobs/{id}/vat-setup route in web/routers/jobs.py and
     vat_period_coverage) lets a preparer pick a VAT scheme once and see
     exactly which quarters are still outstanding, matched against each
     upload's own detected period-end date (see the
@@ -163,7 +163,7 @@ def test_vat_setup_rejects_invalid_period_type(http_client):
 def test_simple_period_checklist_for_tb_and_aged_listings(http_client):
     """The same "is it here yet" visibility the VAT wizard gives quarterly
     returns, but for the report types that are always exactly one file per
-    period so there's no scheme to pick - see main.py's
+    period so there's no scheme to pick - see web/views.py's
     SIMPLE_CHECKLIST_TYPES/simple_period_coverage. Trial Balance checks
     both current (required) and comparative (optional, only when the job
     has a comparative period); Aged Debtors/Creditors only ever check
@@ -245,8 +245,7 @@ def test_vat_reconciliation_end_to_end_through_http_and_into_the_workbook(http_c
     General Ledger upload, two Filed VAT Return detail uploads (Box 1 and
     Box 4, each simulating the "combine multiple files" case with two
     files apiece), settings, the standalone Run button, and finally that
-    the same results land in the generated workbook (see main.py's step
-    2, which folds vat_reconciliation.reconcile() into the main results
+    the same results land in the generated workbook (see step 2 of pipeline/generate.py, which folds vat_reconciliation.reconcile() into the main results
     list) - proving this section works both on its own and as part of
     the full pipeline."""
     c = http_client
@@ -380,8 +379,8 @@ def test_vat_box_transactions_upload_feeds_both_box1_and_box4_through_http(http_
     """A single 'Transactions by VAT Box' upload (Xero's real VAT Return
     export shape) should auto-confirm without any mapping step and feed
     BOTH the Box 1 (Sales) and Box 4 (Purchases) sides of the VAT
-    Reconciliation workspace on its own - see main.py's handling of
-    report_type "vat_box_transactions" and xero_reports.
+    Reconciliation workspace on its own - see the handling of
+    report_type "vat_box_transactions" in pipeline/canonical_data.py and xero_reports.
     parse_vat_box_transactions. Previously the workspace could only be
     fed by two separately-sourced filed-return detail files; this is one
     upload doing the job of both, straight from the client's own VAT
@@ -447,8 +446,8 @@ def test_vat_reconciliation_cash_basis_combination_matching_through_http(http_cl
     covers a real bug found the same way: a filed return row with no date
     column at all (this test's third invoice) leaves `date` as `pd.NaT`
     after apply_mapping - a perfectly ordinary real-world event (not
-    every export tracks an invoice date the same way) - and main.py's
-    _jsonable helper checked `isinstance(value, pd.Timestamp)` to convert
+    every export tracks an invoice date the same way) - and the
+    jsonable helper in pipeline/serialization.py checked `isinstance(value, pd.Timestamp)` to convert
     dates for JSONB storage, but pd.NaT is its own singleton type, never
     a Timestamp subclass, so that bare NaT reached json.dumps() and
     crashed the whole save with an unhandled 500 instead of completing

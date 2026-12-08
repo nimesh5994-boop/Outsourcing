@@ -2,7 +2,7 @@
 Disagreement table (tb_tieout._opening_balance_disagreements) - regression
 coverage for a real gap found while adding the Comment column: since
 Phase 2 moved this sheet onto its own custom formula-linked builder
-(excel_builder.build_tb_tieout_sheet_formulas), that table stopped being
+(workbook.sheets.trial_balance.build_tb_tieout_sheet_formulas), that table stopped being
 rendered at all (only the generic build_recon_sheet ever read
 result.matched_detail) - the exception list was being silently computed
 and then dropped.

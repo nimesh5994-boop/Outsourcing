@@ -30,7 +30,7 @@ account, with three pieces of extra context a bare TB-wide variance check
 
 All three are advisory, same as every other check in this system - they
 surface candidates and context for a human reviewer to judge, never an
-automatic accept/reject. See main.py's /jobs/{id}/pl-variance/run route
+automatic accept/reject. See the /jobs/{id}/pl-variance/run route (web/routers/checks.py)
 and the client-facing report route for how this gets used.
 """
 from __future__ import annotations
@@ -417,7 +417,7 @@ def build_client_report(client_name: str, period_label: str, variance_detail: pd
     period, in normal P&L order (category, then account name), with a
     plain-English comment only on the lines that moved meaningfully. No
     internal review status, materiality threshold, or nominal-code
-    investigation detail - see main.py's client-report download route
+    investigation detail - see the client-report download route (web/routers/checks.py)
     for the reasoning."""
     wb = Workbook()
     ws = wb.active

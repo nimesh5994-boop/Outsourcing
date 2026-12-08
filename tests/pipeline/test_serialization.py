@@ -1,4 +1,4 @@
-"""Unit tests for main.py's jsonable/df_to_records/df_columns - the
+"""Unit tests for pipeline/serialization.py's jsonable/df_to_records/df_columns - the
 conversion every standalone section's results go through before being
 stored as Postgres JSONB (see storage.db.put_entity, which only accepts
 plain JSON types, not pandas/numpy scalars). No database needed;

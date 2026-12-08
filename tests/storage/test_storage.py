@@ -8,7 +8,7 @@ pytestmark = requires_database
 
 
 def test_storage_entity_and_file_roundtrip(http_client):
-    """Direct storage.py calls: entities and file BYTEA both survive a
+    """Direct storage calls: entities and file BYTEA both survive a
     reconnect-free roundtrip through the real database."""
     from app import storage
 

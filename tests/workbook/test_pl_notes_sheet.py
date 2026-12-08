@@ -1,5 +1,5 @@
 """Unit tests for the P&L Notes section layout - see
-excel_builder._write_pl_notes_sections, wired into build_recon_sheet.
+workbook.sheets.result._write_pl_notes_sections, wired into build_recon_sheet.
 
 Regression coverage for a real presentation gap found comparing our
 output against a real, professionally-prepared working paper template: the

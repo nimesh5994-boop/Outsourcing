@@ -49,7 +49,7 @@ class FileDataSource(DataSource):
         # with several sheets (e.g. a VAT return export with separate
         # "Summary" and "Detail" tabs) is otherwise silently reduced to
         # whichever sheet happens to load first; see excel_sheet_names()
-        # and how main.py's upload route expands a multi-sheet file into
+        # and how the upload route (web/routers/uploads.py) expands a multi-sheet file into
         # one classified sub-upload per sheet instead.
         self._sheet_name = sheet_name
         self._df = None

@@ -2,7 +2,7 @@
 Tie-Out's opening balance disagreements, Loan/Stock reviews, P&L Variance
 Review, TB Lead Schedule) uses the same "Comment" convention: a genuinely
 blank cell filled with the pale-yellow "type here" convention
-(excel_builder.INPUT_FILL). Covers the two mechanisms that produce it:
+(workbook.styles.INPUT_FILL). Covers the two mechanisms that produce it:
 the workbook layout module write_dataframe (any column literally named "Comment")
 and TB Lead Schedule's own hand-written column.
 """

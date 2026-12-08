@@ -516,7 +516,7 @@ def _suggest_box_for_gl_coverage_gap(remaining_pool: pd.DataFrame, box1_matched:
 
 def reconcile(data: dict, settings: VatReconSettings) -> list[ReconResult]:
     """data keys: vat_gl, vat_filed_sales, vat_filed_purchases (see
-    main.py's _load_canonical_data - each is the concatenation of every
+    pipeline/canonical_data.py's load_canonical_data - each is the concatenation of every
     confirmed upload of that type, tagged with a source_file column on
     the filed sides). Always returns four results: Box 1, Box 4, General
     Ledger Coverage (whatever neither box's filed detail accounted for),
@@ -539,7 +539,7 @@ def reconcile(data: dict, settings: VatReconSettings) -> list[ReconResult]:
 def reconcile_box(box_label: str, gl: pd.DataFrame | None, filed: pd.DataFrame | None, settings: VatReconSettings) -> ReconResult:
     """Reconciles a single box in isolation (no shared-pool consumption
     against another box) - used directly by tests and by any caller that
-    only cares about one box. reconcile() above is what main.py actually
+    only cares about one box. reconcile() above is what the generate pipeline actually
     calls, since it needs Box 1 and Box 4 to share one GL pool."""
     pool = _prepare_pool(gl, settings)
     matched, unmatched_filed, _ = match_box(pool, filed, settings)

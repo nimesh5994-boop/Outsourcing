@@ -54,7 +54,7 @@ def revoke_invite(token: str) -> None:
 # caller treats them: a password reset is a short-lived security recovery
 # link, while a user-setup token is the longer-lived "click here to
 # activate your account" link a partner's invite emails to a brand-new
-# user created with no password of their own (see create_user in main.py).
+# user created with no password of their own (see create_user in web/routers/users.py).
 
 def _create_user_token(kind: str, user_id: str) -> dict:
     token = secrets.token_urlsafe(24)
@@ -103,5 +103,5 @@ def mark_user_setup_used(token: str) -> None:
 def user_setup_pending(user_id: str) -> bool:
     """True if this user was created via the invite flow and hasn't yet
     clicked their setup link to choose a password. Used to show a
-    "pending" badge in the users list (see main.py's list_users)."""
+    "pending" badge in the users list (see list_users in web/routers/users.py)."""
     return any(not setup["used"] for setup in list_entities("user_setup", parent_id=user_id))

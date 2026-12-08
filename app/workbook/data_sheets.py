@@ -22,7 +22,7 @@ from app.workbook.xlformulas import quote, range_ref, sumifs_exact
 HEADER_FILL = PatternFill("solid", fgColor="D9E2F3")
 HEADER_FONT = Font(bold=True)
 
-# Fixed column layout of the Journals sheet (excel_builder.build_journals_sheet_formulas)
+# Fixed column layout of the Journals sheet (workbook.sheets.trial_balance.build_journals_sheet_formulas)
 # - a preparer types a narrated adjusting journal there, one row per account
 # it touches (No. / Narration / Account Code / Debit / Credit), and every
 # account's DATA_TB_Current balance below sums its own code's net effect
@@ -195,7 +195,7 @@ def write_data_sheets(
 ) -> DataRefs:
     """journals_ref, when given, is (sheet_name, first_data_row, last_data_row)
     for the Journals sheet's typed-entry range (see JournalsRef) - computed
-    by the caller *before* that sheet is actually built (excel_builder's
+    by the caller *before* that sheet is actually built (layout.py's
     title_end_row lets it know the row without needing the sheet to exist
     yet), so DATA_TB_Current's own balance column can carry a live formula
     back to it: every downstream schedule that reads DATA_TB_Current's

@@ -86,7 +86,7 @@ def test_ai_reconciliation_note_reaches_the_generated_workbook(http_client, monk
     the (mocked) agent for a flagged check -> the note lands on that
     check's sheet in the actual downloaded workbook. The Anthropic API is
     never really called in tests - see test_reconciliation_agent.py for
-    the agent's own unit tests; this just proves main.py -> excel_builder
+    the agent's own unit tests; this just proves the generate pipeline -> workbook builder
     wiring works, using a mock at the same patch point."""
     from unittest.mock import MagicMock, patch
 

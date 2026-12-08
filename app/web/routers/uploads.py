@@ -76,7 +76,7 @@ async def _ingest_one_upload(job_id: str, job: dict, filename: str, content: byt
         # Return section of job_detail.html) needs each upload's own
         # detected period-end date to work out which expected quarter/
         # month it covers - stored as an ISO string since job/upload dicts
-        # are serialised straight to JSONB (see storage._put_entity).
+        # are serialised straight to JSONB (see storage.db.put_entity).
         detected_end = period_info.get("end")
         job["uploads"][upload_id]["detected_period_end"] = detected_end.isoformat() if detected_end else None
         storage.save_job(job)

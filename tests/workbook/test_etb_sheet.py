@@ -1,4 +1,4 @@
-"""End-to-end verification of the ETB sheet (see excel_builder.build_etb_sheet_formulas)
+"""End-to-end verification of the ETB sheet (see workbook.sheets.trial_balance.build_etb_sheet_formulas)
 - rebuilt to match how a real Extended Trial Balance is actually built,
 traced from a real firm's own working paper template: this year's Trial
 Balance exactly as uploaded (Xero PTB Dr/Cr, never adjusted) plus the

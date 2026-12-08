@@ -394,7 +394,7 @@ def test_asset_register_formulas_match_python_ground_truth(tmp_path):
 def test_asset_register_formulas_fall_back_to_plain_values_without_register_data_sheet(tmp_path):
     # no fixed_asset_register data sheet written (e.g. the register upload
     # is missing) - build_asset_register_sheet_formulas must not be called
-    # with refs.fixed_asset_register as None in real use (excel_builder
+    # with refs.fixed_asset_register as None in real use (workbook/assembly.py
     # gates on it), but the function itself still degrades safely rather
     # than raising if it ever is.
     prior_register = pd.DataFrame([

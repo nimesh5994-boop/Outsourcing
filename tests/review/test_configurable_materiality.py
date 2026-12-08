@@ -1,6 +1,6 @@
 """Unit tests proving materiality is genuinely configurable per-template
 rather than a fixed module constant - see storage.DEFAULT_TEMPLATE_CONFIG's
-"materiality" block and main.py's _generate_workbook_steps, which reads it
+"materiality" block and pipeline/generate.py's generate_workbook_steps, which reads it
 and threads a `materiality`/`variance_pct_threshold` value through every
 check module. Each test below picks a variance that sits BELOW the
 module's own default MATERIALITY_AMOUNT (so it's "ok" out of the box) and

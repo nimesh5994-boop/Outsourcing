@@ -1,5 +1,5 @@
 """Unit tests for P&L/Balance Sheet derivation and presentation - see
-app/xero_reports.py's derive_pl_bs_from_tb and app/financial_statements.py.
+app/core/account_types.py's derive_pl_bs_from_tb and app/core/financial_statements.py.
 
 Regression coverage for a real bug found via a live Xero export: Xero's own
 standard Account Type label for a sales account is "Revenue" (the account

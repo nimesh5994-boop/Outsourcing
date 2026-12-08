@@ -12,7 +12,7 @@ def vat_period_coverage(job: dict) -> dict | None:
     periods are covered by an already-uploaded, confirmed VAT Return and
     which are still missing - so a preparer knows exactly what to chase
     before trusting the combined annual total load_canonical_data builds
-    (see main.py's DATA_KEY handling of report_type "vat_return"). Returns
+    (see DATA_KEY handling in pipeline/canonical_data.py of report_type "vat_return"). Returns
     None if the job hasn't set a VAT period type at all."""
     vat_period_type = job.get("vat_period_type")
     if not vat_period_type:

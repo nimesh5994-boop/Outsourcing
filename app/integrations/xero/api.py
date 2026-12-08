@@ -174,7 +174,7 @@ def disconnect(connection_id: str, access_token: str, http=None) -> None:
 
 class XeroClient:
     """One connected organisation. `connection` is the stored dict (see
-    main.py's xero_connection entity); `save` persists it whenever a token
+    the xero_connection entity stored by storage/clients.py); `save` persists it whenever a token
     refresh rotates the credentials - the refresh token is single-use, so a
     refresh whose result isn't saved would lock the connection out."""
 

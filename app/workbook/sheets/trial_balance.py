@@ -406,7 +406,7 @@ def build_journals_sheet_formulas(wb: Workbook, client_name: str, current_label:
     first_row/last_row must match what the caller already told
     data_sheets.write_data_sheets (its journals_ref) before this sheet was
     built, so every formula elsewhere that reads this range lines up with
-    where the data actually starts - see excel_builder._generate_schedules."""
+    where the data actually starts - see workbook.assembly._generate_schedules."""
     sheet_name = f"{ref} Journals"[:31]
     ws = wb.create_sheet(sheet_name)
     row = write_title(ws, client_name, current_label, "JOURNALS", ref, header_cells=header_cells)

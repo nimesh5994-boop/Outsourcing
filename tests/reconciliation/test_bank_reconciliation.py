@@ -1,5 +1,5 @@
 """Unit tests for recon.bank_reconciliation's account-name matching - see
-app/recon.py. No dedicated test file existed for this check before (it
+app/reconciliation/recon.py. No dedicated test file existed for this check before (it
 was only exercised end-to-end via test_pipeline.py/test_configurable_
 materiality.py with exact-matching fixture names), so the fuzzy-match
 fallback's real behaviour had never actually been exercised."""

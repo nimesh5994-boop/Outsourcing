@@ -252,7 +252,7 @@ def classify_aged_report_party(text: str) -> str | None:
     or 'supplier' (a Payables/Creditors report) - or None if the text
     doesn't clearly say either. Shared between parse_aged_report's own
     Xero-native title check below and the generic (non-Xero-native, e.g.
-    a PDF export) upload path in main.py, which hits the exact same
+    a PDF export) upload path in web/routers/uploads.py, which hits the exact same
     ambiguity for the exact same reason: an Aged Payables Detail export
     and an Aged Receivables Detail export are structurally identical past
     their own title line - same grouped-by-contact shape, same bucket
@@ -343,7 +343,7 @@ def parse_vat_return_box_summary(source: DataSource) -> pd.DataFrame:
     that carry no box number. Found live: a real client's VAT Return
     export dropped into the VAT Return upload section came through as a
     3-sheet workbook (this report plus two structurally unrelated detail
-    sheets - see main.py's XERO_NATIVE_REPORT_TYPES handling), and the
+    sheets - see the Xero-native handling in pipeline/canonical_data.py), and the
     generic column-mapper found nothing to map on ANY of the three (no
     row in this shape looks like a header row with per-box columns), so
     the top-level VAT cross-check silently had nothing to work with.
