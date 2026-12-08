@@ -4,7 +4,7 @@ import pandas as pd
 def jsonable(value):
     """A DataFrame cell can hold a pandas Timestamp, a numpy scalar, NaN/NaT,
     or a plain Python value - job["..."] is stored as Postgres JSONB (see
-    storage._put_entity), which only accepts the plain kind, same reason
+    storage.db.put_entity), which only accepts the plain kind, same reason
     job["summary"]/job["progress"] are built from plain dicts rather than
     passing DataFrame rows straight through."""
     if value is None:

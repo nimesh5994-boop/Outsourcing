@@ -1,6 +1,6 @@
 """Unit tests for main.py's jsonable/df_to_records/df_columns - the
 conversion every standalone section's results go through before being
-stored as Postgres JSONB (see storage._put_entity, which only accepts
+stored as Postgres JSONB (see storage.db.put_entity, which only accepts
 plain JSON types, not pandas/numpy scalars). No database needed;
 importing app.main doesn't connect to one."""
 import pandas as pd

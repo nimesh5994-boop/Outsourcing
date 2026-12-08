@@ -63,13 +63,13 @@ def http_client(monkeypatch):
     monkeypatch.setenv("SECRET_KEY", "test-secret-key-not-for-production")
 
     from app import storage
-    storage._conn = None  # force reconnect against the schema-scoped DSN
+    storage.db._conn = None  # force reconnect against the schema-scoped DSN
 
     from app.main import app
     with TestClient(app) as c:
         yield c
 
-    storage._conn = None
+    storage.db._conn = None
     admin_conn = psycopg.connect(TEST_DATABASE_URL, autocommit=True)
     admin_conn.execute(f'DROP SCHEMA "{schema}" CASCADE')
     admin_conn.close()
@@ -104,7 +104,7 @@ def _activate_user(c: TestClient, email: str, password: str) -> None:
     emailed link - and submits the password they're choosing."""
     from app import storage
     new_user = storage.get_user_by_email(email)
-    setups = storage._list_entities("user_setup", parent_id=new_user["id"])
+    setups = storage.db.list_entities("user_setup", parent_id=new_user["id"])
     resp = c.post("/set-password", data={"token": setups[0]["id"], "password": password}, follow_redirects=False)
     assert resp.status_code == 303
 
@@ -157,11 +157,11 @@ def test_storage_reconnects_after_a_silently_dropped_connection(http_client):
 
     practice = storage.create_practice("Reconnect Test")
 
-    backend_pid = storage._conn.info.backend_pid
+    backend_pid = storage.db._conn.info.backend_pid
     admin_conn = psycopg.connect(TEST_DATABASE_URL, autocommit=True)
     admin_conn.execute("SELECT pg_terminate_backend(%s)", (backend_pid,))
     admin_conn.close()
-    assert storage._conn.closed is False  # psycopg hasn't noticed the kill yet
+    assert storage.db._conn.closed is False  # psycopg hasn't noticed the kill yet
 
     fetched = storage.get_practice(practice["id"])  # would previously raise OperationalError
     assert fetched["id"] == practice["id"]
@@ -3228,7 +3228,7 @@ def test_reset_password_rejects_an_expired_token(http_client):
     user = storage.get_user_by_email("expired@acme.test")
     reset = storage.create_password_reset(user["id"])
     reset["created_at"] = "2000-01-01T00:00:00"
-    storage._put_entity("password_reset", reset["id"], user["id"], reset)
+    storage.db.put_entity("password_reset", reset["id"], user["id"], reset)
 
     resp = http_client.post(
         "/reset-password", data={"token": reset["id"], "password": "irrelevant-pw"}, follow_redirects=False,
@@ -3294,7 +3294,7 @@ def test_set_password_activates_the_account_and_clears_the_pending_badge(http_cl
         "name": "Activate Me", "email": "activate.me@acme.test", "role": "preparer",
     }, follow_redirects=False)
     new_user = storage.get_user_by_email("activate.me@acme.test")
-    setup = storage._list_entities("user_setup", parent_id=new_user["id"])[0]
+    setup = storage.db.list_entities("user_setup", parent_id=new_user["id"])[0]
 
     form_page = http_client.get(f"/set-password?token={setup['id']}")
     assert form_page.status_code == 200
@@ -3322,7 +3322,7 @@ def test_set_password_token_is_single_use(http_client):
         "name": "Once Only", "email": "once.only@acme.test", "role": "preparer",
     }, follow_redirects=False)
     new_user = storage.get_user_by_email("once.only@acme.test")
-    setup = storage._list_entities("user_setup", parent_id=new_user["id"])[0]
+    setup = storage.db.list_entities("user_setup", parent_id=new_user["id"])[0]
 
     first = http_client.post(
         "/set-password", data={"token": setup["id"], "password": "first-pw"}, follow_redirects=False,
